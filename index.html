@@ -72,7 +72,7 @@
           + ອັບໂຫລດ APK
         </button>
 
-        <button id="loginBtn" onclick="openLoginModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm font-semibold text-white transition cursor-pointer">
+        <button id="loginBtn" onclick="openLoginModal()" class="hidden px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm font-semibold text-white transition cursor-pointer">
           🔐 Admin Login
         </button>
 
@@ -1018,7 +1018,7 @@
         badge.textContent = 'ຜູ້ເຂົ້າຊົມ';
         badge.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700';
         uploadBtn.classList.add('hidden');
-        loginBtn.classList.remove('hidden');
+        loginBtn.classList.add('hidden');
         logoutBtn.classList.add('hidden');
         emptyUploadBtn.classList.add('hidden');
         emptyHint.textContent = 'ລໍຖ້າ Admin ອັບໂຫລດໄຟລ໌ເກມ APK';
