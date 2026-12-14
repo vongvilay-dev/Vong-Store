@@ -41,8 +41,8 @@
       }
     }
     .worker-box-hidden {
-  display: none !important;
-}
+      display: none !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-500 selection:text-white">
@@ -104,7 +104,7 @@
       </div>
     </section>
 
- <!-- Worker API Section (app=store) -->
+    <!-- Worker API Section (app=store) -->
     <section id="workerApiSection" class="glass rounded-3xl p-5 mb-8 border border-slate-800 space-y-4 worker-box-hidden">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -196,6 +196,10 @@
           <div class="bg-slate-900/85 border border-slate-800 rounded-xl p-3">
             <div class="text-slate-400 mb-0.5">ຊື່ໄຟລ໌</div>
             <div id="detailFileName" class="font-semibold text-slate-100 truncate"></div>
+          </div>
+          <div class="bg-slate-900/85 border border-slate-800 rounded-xl p-3 col-span-2 sm:col-span-4">
+            <div class="text-slate-400 mb-0.5">🕒 ແກ້ໄຂລ່າສຸດ</div>
+            <div id="detailUpdatedAt" class="font-semibold text-indigo-300"></div>
           </div>
         </div>
 
@@ -583,6 +587,18 @@
       const month = String(d.getMonth() + 1).padStart(2, '0');
       const year = d.getFullYear();
       return `${day}/${month}/${year}`;
+    }
+
+    function formatDateTime(value) {
+      const ts = toTimestamp(value);
+      if (!ts) return 'ບໍ່ລະບຸເວລາ';
+      const d = new Date(ts);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = d.getFullYear();
+      const hours = String(d.getHours()).padStart(2, '0');
+      const minutes = String(d.getMinutes()).padStart(2, '0');
+      return `${day}/${month}/${year} ${hours}:${minutes}`;
     }
 
     function isNewGame(value) {
@@ -1189,6 +1205,13 @@
         ? `🆕 ອັບໃໝ່ • ${uploadedDateStr}`
         : `📅 ອັບວັນທີ ${uploadedDateStr}`;
 
+      const updatedEl = document.getElementById('detailUpdatedAt');
+      if (updatedEl) {
+        updatedEl.textContent = game.updatedAt
+          ? `${formatDateTime(game.updatedAt)} (ອັບເດດແລ້ວ)`
+          : `${formatDateTime(game.createdAt)} (ຕາມເວລາອັບໂຫລດ)`;
+      }
+
       document.getElementById('detailCategory').textContent = game.category || 'ອື່ນໆ';
       document.getElementById('detailVersion').textContent = `v${game.version || '1.0.0'}`;
       document.getElementById('detailName').textContent = game.name || 'ບໍ່ມີຊື່ເກມ';
@@ -1433,7 +1456,8 @@
           downloads: 0,
           ratingAvg: 0,
           ratingCount: 0,
-          createdAt: stamp
+          createdAt: stamp,
+          updatedAt: stamp
         });
 
         document.getElementById('uploadPercent').textContent = '100%';
@@ -1662,16 +1686,17 @@
     }, (err) => {
       console.error('Firestore listener error:', err);
     });
+
     const SHOW_WORKER_BOX = false; // ປ່ຽນເປັນ true ຖ້າຕ້ອງການສະແດງກ່ອງຄືນ
 
-function toggleWorkerPanel(show) {
-  const panel = document.getElementById('workerPanel');
-  if (!panel) return;
-  panel.style.display = show ? '' : 'none';
-}
+    function toggleWorkerPanel(show) {
+      const panel = document.getElementById('workerApiSection');
+      if (!panel) return;
+      panel.classList.toggle('worker-box-hidden', !show);
+    }
 
-// ເອີ້ນໃຊ້ຕອນເລີ່ມຕົ້ນໜ້າເວັບ
-toggleWorkerPanel(SHOW_WORKER_BOX);
+    toggleWorkerPanel(SHOW_WORKER_BOX);
   </script>
 </body>
 </html>
+```[cite: 1]
