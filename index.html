@@ -260,7 +260,7 @@
           </div>
         </div>
 
-        <!-- Rating & Comments Section (For Downloaded Devices) -->
+        <!-- Rating & Comments Section (For Downloaded Devices + 1-Time Device Key Lock) -->
         <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-bold text-white flex items-center gap-2">
@@ -271,7 +271,7 @@
 
           <div id="reviewLockedBox" class="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p class="text-xs text-amber-200 leading-relaxed">
-              🔒 ສະເພາະໂທລະສັບ/ອຸປະກອນທີ່<strong>ດາວໂຫລດເກມນີ້ແລ້ວ</strong>ເທົ່ານັ້ນ ຈຶ່ງສາມາດໃຫ້ດາວ ແລະ ພິມຄອມເມັນໄດ້ ເພື່ອໃຫ້ຣີວິວຈິງຈາກຜູ້ຫຼິ້ນແທ້.
+              🔒 ສະເພາະໂທລະສັບ/ອຸປະກອນທີ່<strong>ດາວໂຫລດເກມນີ້ແລ້ວ</strong>ເທົ່ານັ້ນ ຈຶ່ງສາມາດໃຫ້ດາວ ແລະ ພິມຄອມເມັນໄດ້ (1 ເຄື່ອງ / 1 ຄັ້ງຕໍ່ເກມ).
             </p>
             <button type="button" id="unlockByDownloadBtn"
               class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition cursor-pointer">
@@ -279,9 +279,17 @@
             </button>
           </div>
 
+          <div id="reviewKeyLockedBox" class="hidden rounded-xl bg-indigo-500/12 border border-indigo-400/35 p-3.5 space-y-1">
+            <div class="text-xs font-bold text-indigo-200">🔑 ກະແຈເຄື່ອງຖືກລັອກແລ້ວ (ໃຫ້ດາວຄົບ 1 ຄັ້ງ)</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              ເຄື່ອງນີ້ໄດ້ໃຫ້ດາວ ແລະ ຣີວິວເກມນີ້ໄປແລ້ວ ລະບົບຈຶ່ງລັອກກະແຈສຳລັບເຄື່ອງນີ້ໄວ້ເພື່ອຮັກສາຄວາມເປັນຈິງຂອງຄະແນນ.
+            </p>
+            <div id="deviceLockKeyMeta" class="text-[11px] text-indigo-300/90 font-mono"></div>
+          </div>
+
           <form id="reviewForm" class="hidden space-y-3 bg-slate-950/60 border border-slate-800/90 rounded-2xl p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-300">ເລືອກຄະແນນດາວຂອງທ່ານ *:</span>
+              <span class="text-xs font-semibold text-slate-300">ເລືອກຄະແນນດາວຂອງທ່ານ (ລັອກຫຼັງສົ່ງ 1 ຄັ້ງ) *:</span>
               <div id="starSelector" class="flex items-center gap-1">
                 <button type="button" data-star="1" class="star-btn text-2xl text-slate-600 hover:scale-110 transition cursor-pointer" aria-label="1 ດາວ">★</button>
                 <button type="button" data-star="2" class="star-btn text-2xl text-slate-600 hover:scale-110 transition cursor-pointer" aria-label="2 ດາວ">★</button>
@@ -482,14 +490,14 @@
             <li>ແຈກ ແລະ ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ APK ແຍກຕາມໝວດໝູ່</li>
             <li>ຄົ້ນຫາ, ກັອບປີ້ລິ້ງ ແລະ ແຊເກມຜ່ານໂຊຊຽວ</li>
             <li>ລະບົບໃຫ້ດາວ ແລະ ຄອມເມັນສຳລັບອຸປະກອນທີ່ດາວໂຫລດແລ້ວ</li>
-            <li>ຈັດການເວີຊັນ ແລະ ໄຟລ໌ຜ່ານ Google Drive / Firebase</li>
+            <li>ຈັດການເວີຊັນ ແລະ ໄຟລ໌ຜ່ານ DATA</li>
           </ul>
         </section>
 
         <section id="privacySection" class="bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
           <h2 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">🔒 ຄວາມເປັນສ່ວນຕົວ</h2>
           <p class="text-slate-300 leading-relaxed">
-            ເວັບໄຊບໍ່ບັງຄັບໃຫ້ຜູ້ເຂົ້າຊົມທົ່ວໄປສ້າງບັນຊີ. ຂໍ້ມູນປະຫວັດການດາວໂຫລດໃນເຄື່ອງ ແລະ ຊື່ຮຸ່ນມືຖືຖືກເກັບໄວ້ໃນ <code class="text-indigo-300">localStorage</code> ຂອງບຣາວເຊີ.
+            ເວັບໄຊບໍ່ບັງຄັບໃຫ້ຜູ້ເຂົ້າຊົມທົ່ວໄປສ້າງບັນຊີ. ຂໍ້ມູນປະຫວັດການດາວໂຫລດໃນເຄື່ອງ, ກະແຈລັອກເຄື່ອງຫຼັງໃຫ້ດາວ 1 ຄັ້ງ ແລະ ຊື່ຮຸ່ນມືຖືຖືກເກັບໄວ້ໃນ <code class="text-indigo-300">localStorage</code> ຂອງບຣາວເຊີ.
           </p>
           <p class="text-slate-400 leading-relaxed">
             ຄອມເມັນ ແລະ ຄະແນນດາວຈະສະແດງສາທາລະນະໃນໜ້າເກມ; ກະລຸນາຫຼີກລ່ຽງການໃສ່ຂໍ້ມູນສ່ວນຕົວທີ່ລະອຽດອ່ອນ.
@@ -567,6 +575,8 @@
     const WORKER_TOKEN_STORAGE_KEY = "vonggame_worker_admin_token_v1";
     const DOWNLOADED_STORAGE_KEY = "vonggame_downloaded_games_v1";
     const DEVICE_NAME_STORAGE_KEY = "vonggame_device_name_v1";
+    const DEVICE_KEY_STORAGE_KEY = "vongstore_device_key_v1";
+    const RATED_LOCKS_STORAGE_KEY = "vongstore_rated_device_locks_v1";
 
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
@@ -725,6 +735,55 @@
         }
       } catch (_) {}
       return '';
+    }
+
+    /* ---------------- Device Key & 1-Time Rating Lock ---------------- */
+    function getOrCreateDeviceKey() {
+      try {
+        let key = localStorage.getItem(DEVICE_KEY_STORAGE_KEY);
+        if (key && key.length >= 8) return key;
+        const rand = (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+          : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+        key = `DEV-${rand.toUpperCase()}`;
+        localStorage.setItem(DEVICE_KEY_STORAGE_KEY, key);
+        return key;
+      } catch (_) {
+        return 'DEV-FALLBACK';
+      }
+    }
+
+    function getRatedLocksMap() {
+      try {
+        const raw = localStorage.getItem(RATED_LOCKS_STORAGE_KEY);
+        const obj = JSON.parse(raw || '{}');
+        return obj && typeof obj === 'object' ? obj : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function getDeviceRatingLock(gameId) {
+      const map = getRatedLocksMap();
+      return map[gameId] || null;
+    }
+
+    function hasRatedGameOnDevice(gameId) {
+      return Boolean(getDeviceRatingLock(gameId));
+    }
+
+    function lockDeviceRatingKey(gameId, rating) {
+      const deviceKey = getOrCreateDeviceKey();
+      const map = getRatedLocksMap();
+      map[gameId] = {
+        deviceKey,
+        rating: Number(rating) || 0,
+        lockedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(RATED_LOCKS_STORAGE_KEY, JSON.stringify(map));
+      } catch (_) {}
+      return map[gameId];
     }
 
     /* ---------------- Worker API (app=store) ---------------- */
@@ -981,13 +1040,30 @@
 
     function updateReviewAccessUI(gameId) {
       const downloaded = hasDownloadedGame(gameId);
+      const lockInfo = getDeviceRatingLock(gameId);
       const statusTag = document.getElementById('downloadedStatusTag');
       const lockedBox = document.getElementById('reviewLockedBox');
+      const keyLockedBox = document.getElementById('reviewKeyLockedBox');
+      const keyMeta = document.getElementById('deviceLockKeyMeta');
       const reviewForm = document.getElementById('reviewForm');
       const unlockBtn = document.getElementById('unlockByDownloadBtn');
 
+      if (lockInfo) {
+        statusTag.textContent = `🔑 ລັອກກະແຈເຄື່ອງແລ້ວ (${lockInfo.rating || 5}/5 ດາວ)`;
+        statusTag.className = 'text-xs font-semibold text-indigo-300';
+        lockedBox.classList.add('hidden');
+        reviewForm.classList.add('hidden');
+        keyLockedBox.classList.remove('hidden');
+        if (keyMeta) {
+          keyMeta.textContent = `Key: ${lockInfo.deviceKey || getOrCreateDeviceKey()} • ລັອກເມື່ອ: ${formatDateTime(lockInfo.lockedAt)}`;
+        }
+        return;
+      }
+
+      keyLockedBox.classList.add('hidden');
+
       if (downloaded) {
-        statusTag.textContent = '✅ ດາວໂຫລດແລ້ວໃນເຄື່ອງນີ້ (ໃຫ້ດາວ ແລະ ຄອມເມັນໄດ້)';
+        statusTag.textContent = '✅ ດາວໂຫລດແລ້ວໃນເຄື່ອງນີ້ (ໃຫ້ດາວໄດ້ 1 ຄັ້ງ)';
         statusTag.className = 'text-xs font-semibold text-emerald-300';
         lockedBox.classList.add('hidden');
         reviewForm.classList.remove('hidden');
@@ -1134,6 +1210,12 @@
       e.preventDefault();
       if (!activeDetailGameId) return;
 
+      if (hasRatedGameOnDevice(activeDetailGameId)) {
+        showToast('ເຄື່ອງນີ້ໄດ້ໃຫ້ດາວເກມນີ້ຄົບ 1 ຄັ້ງແລ້ວ (ກະແຈຖືກລັອກ)', true);
+        updateReviewAccessUI(activeDetailGameId);
+        return;
+      }
+
       if (!hasDownloadedGame(activeDetailGameId)) {
         showToast('ກະລຸນາດາວໂຫລດເກມໃນເຄື່ອງນີ້ກ່ອນຈຶ່ງໃຫ້ດາວ ແລະ ຄອມເມັນໄດ້', true);
         updateReviewAccessUI(activeDetailGameId);
@@ -1169,13 +1251,17 @@
           localStorage.setItem(DEVICE_NAME_STORAGE_KEY, deviceName);
         } catch (_) {}
 
+        const deviceKey = getOrCreateDeviceKey();
         const now = Date.now();
         await addDoc(collection(db, 'games', activeDetailGameId, 'reviews'), {
           rating: selectedStarRating,
           deviceName,
+          deviceKey,
           comment,
           createdAt: now
         });
+
+        lockDeviceRatingKey(activeDetailGameId, selectedStarRating);
 
         const nextCount = currentGameReviews.length + 1;
         const totalStars = currentGameReviews.reduce((s, r) => s + (Number(r.rating) || 0), 0) + selectedStarRating;
@@ -1190,7 +1276,8 @@
 
         commentInput.value = '';
         setStarSelection(0);
-        showToast('ສົ່ງດາວ ແລະ ຄອມເມັນສຳເລັດແລ້ວ!');
+        updateReviewAccessUI(activeDetailGameId);
+        showToast('ສົ່ງດາວສຳເລັດ — ລະບົບໄດ້ລັອກກະແຈສຳລັບເຄື່ອງນີ້ແລ້ວ!');
       } catch (err) {
         console.error('Submit review failed:', err);
         showToast('ບໍ່ສາມາດສົ່ງຄອມເມັນໄດ້', true);
@@ -1764,6 +1851,7 @@
       });
     });
 
+    getOrCreateDeviceKey();
     initWorkerTokenInput();
     window.loadWorkerItems();
 
@@ -1872,15 +1960,15 @@
           <ul class="list-disc list-inside space-y-2 text-slate-200">
             <li><strong>ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ APK:</strong> ແຍກໝວດໝູ່ ແອັກຊັນ, ແຂ່ງລົດ, ວາງແຜນ ແລະ ອື່ນໆ.</li>
             <li><strong>ລາຍລະອຽດ ແລະ ການແຊ:</strong> ກັອບປີ້ລິ້ງ ແລະ ແຊໄປຍັງ Facebook, WhatsApp ຫຼື Telegram.</li>
-            <li><strong>ຣີວິວຈາກອຸປະກອນຈິງ:</strong> ປົດລັອກໃຫ້ດາວ ແລະ ຄອມເມັນສຳລັບເຄື່ອງທີ່ດາວໂຫລດແລ້ວ.</li>
-            <li><strong>ລະບົບຈັດການ Admin:</strong> ອັບໂຫລດໄຟລ໌ຂຶ້ນ Google Drive ແລະ ຊິ້ງກັບ Firebase Firestore.</li>
+            <li><strong>ຣີວິວຈາກອຸປະກອນຈິງ:</strong> ປົດລັອກໃຫ້ດາວ ແລະ ຄອມເມັນສຳລັບເຄື່ອງທີ່ດາວໂຫລດແລ້ວ (ລັອກກະແຈຫຼັງໃຫ້ດາວ 1 ຄັ້ງ).</li>
+            <li><strong>ລະບົບຈັດການ Admin:</strong> ອັບໂຫລດໄຟລ໌ ແລະ ຊິ້ງຂໍ້ມູນຜ່ານ DATA.</li>
           </ul>
         `,
         privacyTitle: '🔒 ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ',
         privacyBody: `
-          <p><strong>1. localStorage:</strong> ບັນທຶກລາຍການເກມທີ່ດາວໂຫລດແລ້ວ, ພາສາທີ່ເລືອກ ແລະ ຊື່ຮຸ່ນມືຖືໃນເຄື່ອງຂອງທ່ານ.</p>
-          <p><strong>2. ຄອມເມັນ ແລະ ຄະແນນ:</strong> ສະແດງສາທາລະນະໃນ Firebase Firestore; ຫຼີກລ່ຽງການໃສ່ຂໍ້ມູນສ່ວນຕົວ.</p>
-          <p><strong>3. Analytics:</strong> ໃຊ້ Firebase Analytics ເພື່ອວິເຄາະພາບລວມການໃຊ້ງານ.</p>
+          <p><strong>1. localStorage:</strong> ບັນທຶກລາຍການເກມທີ່ດາວໂຫລດແລ້ວ, ກະແຈລັອກເຄື່ອງຫຼັງໃຫ້ດາວ 1 ຄັ້ງ, ພາສາທີ່ເລືອກ ແລະ ຊື່ຮຸ່ນມືຖືໃນເຄື່ອງຂອງທ່ານ.</p>
+          <p><strong>2. ຄອມເມັນ ແລະ ຄະແນນ:</strong> ສະແດງສາທາລະນະໃນ DATA; ຫຼີກລ່ຽງການໃສ່ຂໍ້ມູນສ່ວນຕົວ.</p>
+          <p><strong>3. Analytics:</strong> ໃຊ້ Analytics ເພື່ອວິເຄາະພາບລວມການໃຊ້ງານ.</p>
         `
       },
       th: {
@@ -1926,7 +2014,7 @@
         privacyTitle: '🔒 นโยบายความเป็นส่วนตัว',
         privacyBody: `
           <p><strong>1. localStorage:</strong> เก็บประวัติการดาวน์โหลด ภาษาที่เลือก และรุ่นมือถือในเบราว์เซอร์ของคุณ</p>
-          <p><strong>2. รีวิวสาธารณะ:</strong> แสดงบน Firebase Firestore โปรดหลีกเลี่ยงข้อมูลส่วนตัว</p>
+          <p><strong>2. รีวิวสาธารณะ:</strong> แสดงบน DATA โปรดหลีกเลี่ยงข้อมูลส่วนตัว</p>
         `
       },
       en: {
@@ -1972,7 +2060,7 @@
         privacyTitle: '🔒 Privacy Policy',
         privacyBody: `
           <p><strong>1. localStorage:</strong> Stores downloaded game flags, selected language, and device hint locally.</p>
-          <p><strong>2. Public reviews:</strong> Stored in Firebase Firestore; please avoid sharing sensitive personal details.</p>
+          <p><strong>2. Public reviews:</strong> Stored in DATA; please avoid sharing sensitive personal details.</p>
         `
       },
       vi: {
@@ -2018,7 +2106,7 @@
         privacyTitle: '🔒 Chính sách quyền riêng tư',
         privacyBody: `
           <p><strong>1. localStorage:</strong> Lưu lịch sử tải game, ngôn ngữ đã chọn và tên thiết bị trên trình duyệt.</p>
-          <p><strong>2. Bình luận công khai:</strong> Lưu trên Firebase Firestore; vui lòng không nhập thông tin cá nhân nhạy cảm.</p>
+          <p><strong>2. Bình luận công khai:</strong> Lưu trên DATA; vui lòng không nhập thông tin cá nhân nhạy cảm.</p>
         `
       }
     };
