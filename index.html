@@ -136,7 +136,6 @@
         </div>
       </div>
 
-      <!-- Form thêm vào Worker API (ສະແດງເມື່ອ Login Admin ແລ້ວ) -->
       <form id="workerAddForm" class="hidden grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-800/80">
         <input id="workerItemTitle" type="text" required placeholder="ຫົວຂໍ້ (ເຊັ່ນ: ອັບເດດ v1.0.1 / ລິ້ງສຳຮອງ)"
           class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:outline-none text-xs" />
@@ -260,7 +259,7 @@
           </div>
         </div>
 
-        <!-- Rating & Comments Section (For Downloaded Devices + 1-Time Device Key Lock) -->
+        <!-- Rating & Comments Section -->
         <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-bold text-white flex items-center gap-2">
@@ -373,7 +372,7 @@
   <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4" onclick="if (event.target === this) closeUploadModal()">
     <div class="glass w-full max-w-lg rounded-3xl p-6 border border-slate-700 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-5">
-        <h2 class="text-lg font-bold flex items-center gap-2">📦 ອັບໂຫລດເກມໃໝ່ (Google Drive)</h2>
+        <h2 class="text-lg font-bold flex items-center gap-2">📦 ອັບໂຫລດເກມໃໝ່ (DATA)</h2>
         <button onclick="closeUploadModal()" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
       </div>
 
@@ -444,7 +443,7 @@
     </div>
   </div>
 
-  <!-- Footer: About, Services & Privacy -->
+  <!-- Footer: About, Services & Privacy (Hidden until button clicked) -->
   <footer class="glass border-t border-slate-800 mt-12">
     <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
@@ -457,25 +456,30 @@
             <div class="text-xs text-slate-400">ແພລດຟອມດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ ແລະ ແບ່ງປັນຣີວິວ</div>
           </div>
         </div>
+
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="openInfoModal('about')"
+          <button type="button" id="toggleAboutBtn" onclick="toggleFooterSection('about')" aria-expanded="false"
             class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition cursor-pointer">
             ℹ️ ກ່ຽວກັບເຮົາ
           </button>
-          <button type="button" onclick="openInfoModal('services')"
+          <button type="button" id="toggleServicesBtn" onclick="toggleFooterSection('services')" aria-expanded="false"
             class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition cursor-pointer">
             🛠️ ການບໍລິການ
           </button>
-          <button type="button" onclick="openInfoModal('privacy')"
+          <button type="button" id="togglePrivacyBtn" onclick="toggleFooterSection('privacy')" aria-expanded="false"
             class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition cursor-pointer">
             🔒 ຄວາມເປັນສ່ວນຕົວ
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-        <section id="aboutSection" class="bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
-          <h2 class="text-sm font-bold text-indigo-300 flex items-center gap-1.5">ℹ️ ກ່ຽວກັບເຮົາ</h2>
+      <!-- ຊ່ອນເນື້ອໃນກ່ອນ ຈົນກວ່າຈະກົດປຸ່ມ -->
+      <div id="footerPanelsContainer" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <section id="aboutSection" class="hidden bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-indigo-300 flex items-center gap-1.5">ℹ️ ກ່ຽວກັບເຮົາ</h2>
+            <button type="button" onclick="toggleFooterSection('about', false)" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">ປິດ</button>
+          </div>
           <p class="text-slate-300 leading-relaxed">
             ວົງ ສະໂຕລ ແມ່ນພື້ນທີ່ລວບລວມໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ Android (.apk) ເພື່ອໃຫ້ຜູ້ຫຼິ້ນເຂົ້າເຖິງເວີຊັນ, ລາຍລະອຽດ ແລະ ຄວາມຄິດເຫັນຈາກຜູ້ໃຊ້ງານຕົວຈິງໄດ້ສະດວກ.
           </p>
@@ -484,8 +488,11 @@
           </p>
         </section>
 
-        <section id="servicesSection" class="bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
-          <h2 class="text-sm font-bold text-emerald-300 flex items-center gap-1.5">🛠️ ການບໍລິການ</h2>
+        <section id="servicesSection" class="hidden bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-emerald-300 flex items-center gap-1.5">🛠️ ການບໍລິການ</h2>
+            <button type="button" onclick="toggleFooterSection('services', false)" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">ປິດ</button>
+          </div>
           <ul class="text-slate-300 space-y-1.5 leading-relaxed list-disc list-inside">
             <li>ແຈກ ແລະ ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ APK ແຍກຕາມໝວດໝູ່</li>
             <li>ຄົ້ນຫາ, ກັອບປີ້ລິ້ງ ແລະ ແຊເກມຜ່ານໂຊຊຽວ</li>
@@ -494,8 +501,11 @@
           </ul>
         </section>
 
-        <section id="privacySection" class="bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
-          <h2 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">🔒 ຄວາມເປັນສ່ວນຕົວ</h2>
+        <section id="privacySection" class="hidden bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">🔒 ຄວາມເປັນສ່ວນຕົວ</h2>
+            <button type="button" onclick="toggleFooterSection('privacy', false)" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">ປິດ</button>
+          </div>
           <p class="text-slate-300 leading-relaxed">
             ເວັບໄຊບໍ່ບັງຄັບໃຫ້ຜູ້ເຂົ້າຊົມທົ່ວໄປສ້າງບັນຊີ. ຂໍ້ມູນປະຫວັດການດາວໂຫລດໃນເຄື່ອງ, ກະແຈລັອກເຄື່ອງຫຼັງໃຫ້ດາວ 1 ຄັ້ງ ແລະ ຊື່ຮຸ່ນມືຖືຖືກເກັບໄວ້ໃນ <code class="text-indigo-300">localStorage</code> ຂອງບຣາວເຊີ.
           </p>
@@ -508,9 +518,9 @@
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-1">
         <span>&copy; 2026 ວົງ ສະໂຕລ — ສະຫງວນລິຂະສິດ</span>
         <div class="flex items-center gap-4">
-          <a href="#aboutSection" class="hover:text-indigo-300 transition">ກ່ຽວກັບເຮົາ</a>
-          <a href="#servicesSection" class="hover:text-emerald-300 transition">ການບໍລິການ</a>
-          <a href="#privacySection" class="hover:text-amber-300 transition">ຄວາມເປັນສ່ວນຕົວ</a>
+          <button type="button" onclick="toggleFooterSection('about', true)" class="hover:text-indigo-300 transition cursor-pointer">ກ່ຽວກັບເຮົາ</button>
+          <button type="button" onclick="toggleFooterSection('services', true)" class="hover:text-emerald-300 transition cursor-pointer">ການບໍລິການ</button>
+          <button type="button" onclick="toggleFooterSection('privacy', true)" class="hover:text-amber-300 transition cursor-pointer">ຄວາມເປັນສ່ວນຕົວ</button>
         </div>
       </div>
     </div>
@@ -593,6 +603,38 @@
     let activeReviewsUnsub = null;
     let currentGameReviews = [];
     let selectedStarRating = 0;
+
+    /* ---------------- Toggle Footer Sections (Hidden by Default) ---------------- */
+    const FOOTER_SECTION_MAP = {
+      about: { sectionId: 'aboutSection', btnId: 'toggleAboutBtn' },
+      services: { sectionId: 'servicesSection', btnId: 'toggleServicesBtn' },
+      privacy: { sectionId: 'privacySection', btnId: 'togglePrivacyBtn' }
+    };
+
+    window.toggleFooterSection = (key, forceOpen = null) => {
+      const cfg = FOOTER_SECTION_MAP[key];
+      if (!cfg) return;
+      const section = document.getElementById(cfg.sectionId);
+      const container = document.getElementById('footerPanelsContainer');
+      const btn = document.getElementById(cfg.btnId);
+      if (!section || !container) return;
+
+      const isCurrentlyHidden = section.classList.contains('hidden');
+      const shouldOpen = forceOpen === null ? isCurrentlyHidden : Boolean(forceOpen);
+
+      section.classList.toggle('hidden', !shouldOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(shouldOpen));
+
+      const anyVisible = Object.values(FOOTER_SECTION_MAP).some(({ sectionId }) => {
+        const el = document.getElementById(sectionId);
+        return el && !el.classList.contains('hidden');
+      });
+      container.classList.toggle('hidden', !anyVisible);
+
+      if (shouldOpen) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let revealObserver = null;
@@ -1606,7 +1648,7 @@
         const apkBase64 = await fileToBase64(apkFile);
         const coverBase64 = coverFile ? await fileToBase64(coverFile) : '';
 
-        document.getElementById('uploadStatusText').textContent = 'ກຳລັງອັບໂຫລດຂຶ້ນ Google Drive...';
+        document.getElementById('uploadStatusText').textContent = 'ກຳລັງອັບໂຫລດຂຶ້ນ DATA...';
         document.getElementById('uploadPercent').textContent = '60%';
         document.getElementById('uploadBar').style.width = '60%';
 
@@ -1625,7 +1667,7 @@
 
         const result = await res.json();
         if (!result.success) {
-          throw new Error(result.error || 'Google Drive upload failed');
+          throw new Error(result.error || 'DATA upload failed');
         }
 
         document.getElementById('uploadStatusText').textContent = 'ກຳລັງບັນທຶກຂໍ້ມູນເກມ...';
@@ -1654,7 +1696,7 @@
         document.getElementById('uploadBar').style.width = '100%';
 
         closeUploadModal();
-        showToast(`ອັບໂຫລດ "${name}" ຂຶ້ນ Google Drive ສຳເລັດແລ້ວ!`);
+        showToast(`ອັບໂຫລດ "${name}" ຂຶ້ນ DATA ສຳເລັດແລ້ວ!`);
       } catch (err) {
         console.error('Upload error:', err);
         showToast(`ອັບໂຫລດບໍ່ສຳເລັດ: ${err.message}`, true);
@@ -1879,7 +1921,7 @@
       console.error('Firestore listener error:', err);
     });
 
-    const SHOW_WORKER_BOX = false; // ປ່ຽນເປັນ true ຖ້າຕ້ອງການສະແດງກ່ອງຄືນ
+    const SHOW_WORKER_BOX = false;
 
     function toggleWorkerPanel(show) {
       const panel = document.getElementById('workerApiSection');
@@ -1890,18 +1932,9 @@
     toggleWorkerPanel(SHOW_WORKER_BOX);
 
     const INFO_PAGES = {
-      about: {
-        title: 'ℹ️ ກ່ຽວກັບເຮົາ — ວົງ ສະໂຕລ',
-        body: ''
-      },
-      services: {
-        title: '🛠️ ການບໍລິການຂອງ ວົງ ສະໂຕລ',
-        body: ''
-      },
-      privacy: {
-        title: '🔒 ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ',
-        body: ''
-      }
+      about: { title: 'ℹ️ ກ່ຽວກັບເຮົາ — ວົງ ສະໂຕລ', body: '' },
+      services: { title: '🛠️ ການບໍລິການຂອງ ວົງ ສະໂຕລ', body: '' },
+      privacy: { title: '🔒 ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ', body: '' }
     };
 
     window.openInfoModal = (key) => {
@@ -1936,7 +1969,7 @@
         catOther: 'ອື່ນໆ',
         emptyTitle: 'ຍັງບໍ່ມີເກມໃນລະບົບ',
         emptyHintGuest: 'ລໍຖ້າ Admin ອັບໂຫລດໄຟລ໌ເກມ APK',
-        emptyHintAdmin: 'ກົດປຸ່ມ "ອັບໂຫລດ APK" ເພື່ອເພີ່ມໄຟລ໌ເກມຂຶ້ນ Google Drive',
+        emptyHintAdmin: 'ກົດປຸ່ມ "ອັບໂຫລດ APK" ເພື່ອເພີ່ມໄຟລ໌ເກມຂຶ້ນ DATA',
         emptyUpload: 'ອັບໂຫລດເກມດຽວນີ້',
         detailBtn: '📖 ອ່ານລາຍລະອຽດ & ຄອມເມັນ',
         downloadApk: '⬇️ ດາວໂຫລດ APK',
@@ -1949,7 +1982,6 @@
         aboutTitle: 'ℹ️ ກ່ຽວກັບເຮົາ — ວົງ ສະໂຕລ',
         aboutBody: `
           <p><strong>ວົງ ສະໂຕລ</strong> ເປັນເວັບໄຊແບ່ງປັນໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ Android (.apk) ທີ່ອອກແບບມາໃຫ້ໃຊ້ງານງ່າຍ, ໄວ ແລະ ຮອງຮັບການຄົ້ນຫາຫຼາຍພາສາ.</p>
-          <p>ພວກເຮົາເນັ້ນຄວາມໂປ່ງໃສຂອງຂໍ້ມູນເກມ ທັງເວີຊັນ, ຂະໜາດໄຟລ໌, ວັນທີອັບເດດ ແລະ ຣີວິວຈາກຜູ້ໃຊ້ງານຕົວຈິງ.</p>
           <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1">
             <div><strong>ຜູ້ດູແລ:</strong> SAISATHONE VONGVILAY</div>
             <div><strong>ຊ່ອງທາງຕິດຕໍ່:</strong> Facebook — Vongvilay SSTH</div>
@@ -1968,7 +2000,6 @@
         privacyBody: `
           <p><strong>1. localStorage:</strong> ບັນທຶກລາຍການເກມທີ່ດາວໂຫລດແລ້ວ, ກະແຈລັອກເຄື່ອງຫຼັງໃຫ້ດາວ 1 ຄັ້ງ, ພາສາທີ່ເລືອກ ແລະ ຊື່ຮຸ່ນມືຖືໃນເຄື່ອງຂອງທ່ານ.</p>
           <p><strong>2. ຄອມເມັນ ແລະ ຄະແນນ:</strong> ສະແດງສາທາລະນະໃນ DATA; ຫຼີກລ່ຽງການໃສ່ຂໍ້ມູນສ່ວນຕົວ.</p>
-          <p><strong>3. Analytics:</strong> ໃຊ້ Analytics ເພື່ອວິເຄາະພາບລວມການໃຊ້ງານ.</p>
         `
       },
       th: {
@@ -1985,7 +2016,7 @@
         catOther: 'อื่นๆ',
         emptyTitle: 'ยังไม่มีเกมในระบบ',
         emptyHintGuest: 'รอแอดมินอัปโหลดไฟล์เกม APK',
-        emptyHintAdmin: 'กดปุ่ม "อัปโหลด APK" เพื่อเพิ่มไฟล์เกมขึ้น Google Drive',
+        emptyHintAdmin: 'กดปุ่ม "อัปโหลด APK" เพื่อเพิ่มไฟล์เกมขึ้น DATA',
         emptyUpload: 'อัปโหลดเกมเลย',
         detailBtn: '📖 อ่านรายละเอียด & รีวิว',
         downloadApk: '⬇️ ดาวน์โหลด APK',
@@ -1996,26 +2027,11 @@
         copyright: '© 2026 วง สโตร์ — สงวนลิขสิทธิ์',
         gameUnit: 'เกม',
         aboutTitle: 'ℹ️ เกี่ยวกับเรา — วง สโตร์',
-        aboutBody: `
-          <p><strong>วง สโตร์</strong> เป็นเว็บแบ่งปันไฟล์เกม Android (.apk) ที่ใช้งานง่าย รวดเร็ว และรองรับการค้นหาหลายภาษา</p>
-          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1">
-            <div><strong>ผู้ดูแล:</strong> SAISATHONE VONGVILAY</div>
-            <div><strong>ช่องทางติดต่อ:</strong> Facebook — Vongvilay SSTH</div>
-          </div>
-        `,
+        aboutBody: `<p><strong>วง สโตร์</strong> เป็นเว็บแบ่งปันไฟล์เกม Android (.apk) ที่ใช้งานง่าย</p>`,
         servicesTitle: '🛠️ บริการของ วง สโตร์',
-        servicesBody: `
-          <ul class="list-disc list-inside space-y-2 text-slate-200">
-            <li>ดาวน์โหลดไฟล์เกม APK แยกตามหมวดหมู่</li>
-            <li>คัดลอกลิงก์และแชร์ไปยัง Facebook, WhatsApp หรือ Telegram</li>
-            <li>ระบบให้ดาวและคอมเมนต์สำหรับเครื่องที่ดาวน์โหลดแล้ว</li>
-          </ul>
-        `,
+        servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>ดาวน์โหลดไฟล์เกม APK</li></ul>`,
         privacyTitle: '🔒 นโยบายความเป็นส่วนตัว',
-        privacyBody: `
-          <p><strong>1. localStorage:</strong> เก็บประวัติการดาวน์โหลด ภาษาที่เลือก และรุ่นมือถือในเบราว์เซอร์ของคุณ</p>
-          <p><strong>2. รีวิวสาธารณะ:</strong> แสดงบน DATA โปรดหลีกเลี่ยงข้อมูลส่วนตัว</p>
-        `
+        privacyBody: `<p>เก็บประวัติการดาวน์โหลดและคีย์ล็อกเครื่องใน localStorage</p>`
       },
       en: {
         brandName: 'Vong Store',
@@ -2023,7 +2039,7 @@
         guest: 'Guest',
         uploadApk: '+ Upload APK',
         logout: 'Sign Out',
-        searchPlaceholder: 'Search game name, version, or description (Lao / Thai / VI / EN)...',
+        searchPlaceholder: 'Search game name, version, or description...',
         catAll: 'All',
         catAction: 'Action',
         catRacing: 'Racing',
@@ -2031,7 +2047,7 @@
         catOther: 'Other',
         emptyTitle: 'No games available yet',
         emptyHintGuest: 'Waiting for an Admin to upload APK files',
-        emptyHintAdmin: 'Click "Upload APK" to add a game to Google Drive',
+        emptyHintAdmin: 'Click "Upload APK" to add a game to DATA',
         emptyUpload: 'Upload Now',
         detailBtn: '📖 Details & Reviews',
         downloadApk: '⬇️ Download APK',
@@ -2042,26 +2058,11 @@
         copyright: '© 2026 Vong Store — All rights reserved',
         gameUnit: 'games',
         aboutTitle: 'ℹ️ About Us — Vong Store',
-        aboutBody: `
-          <p><strong>Vong Store</strong> is an Android (.apk) game distribution portal focused on clear versions, file sizes, and real device reviews.</p>
-          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1">
-            <div><strong>Maintainer:</strong> SAISATHONE VONGVILAY</div>
-            <div><strong>Contact:</strong> Facebook — Vongvilay SSTH</div>
-          </div>
-        `,
+        aboutBody: `<p><strong>Vong Store</strong> is an Android (.apk) game distribution portal.</p>`,
         servicesTitle: '🛠️ Vong Store Services',
-        servicesBody: `
-          <ul class="list-disc list-inside space-y-2 text-slate-200">
-            <li>Categorized APK downloads with size and download counts</li>
-            <li>Link copying and sharing to Facebook, WhatsApp, and Telegram</li>
-            <li>Device-verified ratings and comments after download</li>
-          </ul>
-        `,
+        servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>Categorized APK downloads</li></ul>`,
         privacyTitle: '🔒 Privacy Policy',
-        privacyBody: `
-          <p><strong>1. localStorage:</strong> Stores downloaded game flags, selected language, and device hint locally.</p>
-          <p><strong>2. Public reviews:</strong> Stored in DATA; please avoid sharing sensitive personal details.</p>
-        `
+        privacyBody: `<p>Stores download history and 1-time rating device locks in localStorage.</p>`
       },
       vi: {
         brandName: 'Vong Store',
@@ -2069,7 +2070,7 @@
         guest: 'Khách',
         uploadApk: '+ Tải lên APK',
         logout: 'Đăng xuất',
-        searchPlaceholder: 'Tìm tên game, phiên bản hoặc mô tả (Lào / Thái / Việt / EN)...',
+        searchPlaceholder: 'Tìm tên game, phiên bản hoặc mô tả...',
         catAll: 'Tất cả',
         catAction: 'Hành động',
         catRacing: 'Đua xe',
@@ -2077,7 +2078,7 @@
         catOther: 'Khác',
         emptyTitle: 'Chưa có game nào',
         emptyHintGuest: 'Chờ Admin tải lên file game APK',
-        emptyHintAdmin: 'Nhấn "Tải lên APK" để thêm game lên Google Drive',
+        emptyHintAdmin: 'Nhấn "Tải lên APK" để thêm game lên DATA',
         emptyUpload: 'Tải game ngay',
         detailBtn: '📖 Chi tiết & Đánh giá',
         downloadApk: '⬇️ Tải APK',
@@ -2088,26 +2089,11 @@
         copyright: '© 2026 Vong Store — Bảo lưu mọi quyền',
         gameUnit: 'game',
         aboutTitle: 'ℹ️ Về chúng tôi — Vong Store',
-        aboutBody: `
-          <p><strong>Vong Store</strong> là nền tảng chia sẻ file game Android (.apk) minh bạch về phiên bản, dung lượng và đánh giá thực tế.</p>
-          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1">
-            <div><strong>Quản trị:</strong> SAISATHONE VONGVILAY</div>
-            <div><strong>Liên hệ:</strong> Facebook — Vongvilay SSTH</div>
-          </div>
-        `,
+        aboutBody: `<p><strong>Vong Store</strong> là nền tảng chia sẻ file game Android (.apk).</p>`,
         servicesTitle: '🛠️ Dịch vụ của Vong Store',
-        servicesBody: `
-          <ul class="list-disc list-inside space-y-2 text-slate-200">
-            <li>Tải file game APK theo từng danh mục</li>
-            <li>Sao chép liên kết và chia sẻ qua Facebook, WhatsApp, Telegram</li>
-            <li>Đánh giá sao và bình luận sau khi tải game</li>
-          </ul>
-        `,
+        servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>Tải file game APK theo danh mục</li></ul>`,
         privacyTitle: '🔒 Chính sách quyền riêng tư',
-        privacyBody: `
-          <p><strong>1. localStorage:</strong> Lưu lịch sử tải game, ngôn ngữ đã chọn và tên thiết bị trên trình duyệt.</p>
-          <p><strong>2. Bình luận công khai:</strong> Lưu trên DATA; vui lòng không nhập thông tin cá nhân nhạy cảm.</p>
-        `
+        privacyBody: `<p>Lưu lịch sử tải và khóa đánh giá 1 lần trên thiết bị trong localStorage.</p>`
       }
     };
 
@@ -2152,7 +2138,7 @@
         if (catLabels[idx]) btn.textContent = catLabels[idx];
       });
 
-      const footerButtons = document.querySelectorAll('footer button[onclick^="openInfoModal"]');
+      const footerButtons = document.querySelectorAll('footer button[onclick^="toggleFooterSection"]');
       const footerBtnLabels = [t.aboutBtn, t.servicesBtn, t.privacyBtn];
       footerButtons.forEach((btn, idx) => {
         if (footerBtnLabels[idx]) btn.textContent = footerBtnLabels[idx];
