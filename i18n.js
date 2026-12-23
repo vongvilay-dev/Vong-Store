@@ -186,14 +186,15 @@ export const I18N = {
     aboutTitle: 'ℹ️ Về chúng tôi — Vong Store',
     aboutSummary: 'Vong Store là nơi tổng hợp file game và ứng dụng Android (.apk) giúp người dùng xem phiên bản, mô tả và đánh giá thực tế thuận tiện.',
     aboutOwner: 'Phát triển và quản lý bởi SAISATHONE VONGVILAY (Facebook: Vongvilay SSTH).',
-    servicesList: [
-      'Tải file game và ứng dụng APK theo từng danh mục',
-      'Tìm kiếm, sao chép liên kết và chia sẻ mạng xã hội',
-      'Đánh giá sao và bình luận cho thiết bị đã tải (1 thiết bị / 1 lần)',
+   servicesList: [
+      'Cung cấp và tải file game, ứng dụng APK phân theo danh mục',
+      'Tìm kiếm, sao chép liên kết và chia sẻ game qua mạng xã hội',
+      'Hệ thống đánh giá sao và bình luận cho thiết bị đã tải (1 thiết bị / 1 lần)',
       'Quản lý phiên bản và tệp qua hệ thống Admin'
     ],
-    privacySummary: 'Khách truy cập không cần tạo tài khoản. Lịch sử tải, khóa đánh giá 1 lần trên thiết bị, ngôn ngữ và tên máy được lưu trong localStorage.',
-    privacyNote: 'Bình luận và số sao hiển thị công khai trên trang game; vui lòng không nhập thông tin cá nhân nhạy cảm.',
+    privacySummary: 'Website không bắt buộc khách truy cập tạo tài khoản. Lịch sử tải xuống, khóa thiết bị sau khi đánh giá 1 lần, ngôn ngữ và dòng điện thoại được lưu trong localStorage của trình duyệt.',
+    privacyNote: 'Bình luận và điểm đánh giá sao sẽ hiển thị công khai trên trang game; vui lòng tránh nhập thông tin cá nhân nhạy cảm.',
+
     aboutBody: `
       <p><strong>Vong Store</strong> là nền tảng chia sẻ game và ứng dụng Android (.apk) nhanh gọn, hỗ trợ 4 ngôn ngữ.</p>
       <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1">
