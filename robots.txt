@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vongstore.saisathomevongvilay.workers.dev/sitemap.xml
