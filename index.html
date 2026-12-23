@@ -3,20 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ວົງ ສະໂຕລ — ແພລດຟອມດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນ Android (.apk) ພ້ອມລະບົບຄົ້ນຫາ ແຊ ແລະ ຣີວິວຈາກຜູ້ໃຊ້ງານจริง." />
   <title>ວົງ ສະໂຕລ</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
     body {
+      margin: 0;
       font-family: 'Noto Sans Lao', sans-serif;
       background: radial-gradient(circle at top, #1e1b4b, #090d16 70%);
       min-height: 100vh;
       color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
     }
+    ::selection { background-color: #6366f1; color: #ffffff; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
     .glass {
-      background: rgba(15, 23, 42, 0.78);
+      background: var(--bg-card);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
     }
 
     /* Compact Bounce Cascade Scroll Animation */
@@ -34,14 +50,342 @@
       transform: translateY(0) scale(1);
     }
     @media (prefers-reduced-motion: reduce) {
-      .scroll-reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
+      .scroll-reveal { opacity: 1; transform: none; transition: none; }
     }
-    .worker-box-hidden {
-      display: none !important;
+    .worker-box-hidden { display: none !important; }
+
+    /* Layout & Utility Layer */
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .top-3 { top: 0.75rem; }
+    .top-3\.5 { top: 0.875rem; }
+    .right-3 { right: 0.75rem; }
+    .right-3\.5 { right: 0.875rem; }
+    .left-3 { left: 0.75rem; }
+    .left-3\.5 { left: 0.875rem; }
+    .bottom-5 { bottom: 1.25rem; }
+    .top-1\/2 { top: 50%; }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .shrink-0 { flex-shrink: 0; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-full { grid-column: 1 / -1; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-md { max-width: 28rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-full { width: 100%; }
+    .w-56 { width: 14rem; }
+    .w-11 { width: 2.75rem; }
+    .w-10 { width: 2.5rem; }
+    .w-9 { width: 2.25rem; }
+    .w-8 { width: 2rem; }
+    .w-0 { width: 0; }
+    .h-full { height: 100%; }
+    .h-52 { height: 13rem; }
+    .h-40 { height: 10rem; }
+    .h-11 { height: 2.75rem; }
+    .h-10 { height: 2.5rem; }
+    .h-9 { height: 2.25rem; }
+    .h-8 { height: 2rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .max-h-\[88vh\] { max-height: 88vh; }
+    .max-h-64 { max-height: 16rem; }
+    .max-h-48 { max-height: 12rem; }
+    .min-w-0 { min-width: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-words { overflow-wrap: break-word; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .line-clamp-2 {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .object-cover { object-fit: cover; }
+    .cursor-pointer { cursor: pointer; }
+    .text-center { text-align: center; }
+    .leading-none { line-height: 1; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .list-disc { list-style-type: disc; }
+    .list-inside { list-style-position: inside; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-5xl { font-size: 3rem; line-height: 1; }
+    .text-6xl { font-size: 3.75rem; line-height: 1; }
+
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-12 { padding: 3rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-5 { padding-bottom: 1.25rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pl-10 { padding-left: 2.5rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-12 { margin-top: 3rem; }
+    .ml-2 { margin-left: 0.5rem; }
+
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .border { border-width: 1px; border-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+    .border-slate-800\/90 { border-color: rgba(30, 41, 59, 0.9); }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-600 { border-color: #475569; }
+    .border-indigo-500 { border-color: #6366f1; }
+    .border-indigo-400\/30 { border-color: rgba(129, 140, 248, 0.3); }
+    .border-indigo-400\/35 { border-color: rgba(129, 140, 248, 0.35); }
+    .border-indigo-400\/40 { border-color: rgba(129, 140, 248, 0.4); }
+    .border-indigo-400\/50 { border-color: rgba(129, 140, 248, 0.5); }
+    .border-emerald-400\/30 { border-color: rgba(52, 211, 153, 0.3); }
+    .border-emerald-400\/35 { border-color: rgba(52, 211, 153, 0.35); }
+    .border-amber-400\/30 { border-color: rgba(251, 191, 36, 0.3); }
+    .border-amber-400\/35 { border-color: rgba(251, 191, 36, 0.35); }
+    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
+    .border-blue-400\/25 { border-color: rgba(96, 165, 250, 0.25); }
+    .border-blue-400\/35 { border-color: rgba(96, 165, 250, 0.35); }
+    .border-sky-400\/25 { border-color: rgba(56, 189, 248, 0.25); }
+    .border-sky-400\/35 { border-color: rgba(56, 189, 248, 0.35); }
+    .border-yellow-400\/30 { border-color: rgba(250, 204, 21, 0.3); }
+    .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+
+    .bg-black\/65 { background-color: rgba(0, 0, 0, 0.65); }
+    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+    .bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+    .bg-slate-950\/40 { background-color: rgba(2, 6, 23, 0.4); }
+    .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+    .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+    .bg-slate-900\/65 { background-color: rgba(15, 23, 42, 0.65); }
+    .bg-slate-900\/70 { background-color: rgba(15, 23, 42, 0.7); }
+    .bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.75); }
+    .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
+    .bg-slate-900\/85 { background-color: rgba(15, 23, 42, 0.85); }
+    .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-800\/70 { background-color: rgba(30, 41, 59, 0.7); }
+    .bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8); }
+    .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-indigo-600\/20 { background-color: rgba(79, 70, 229, 0.2); }
+    .bg-indigo-600\/25 { background-color: rgba(79, 70, 229, 0.25); }
+    .bg-indigo-600\/30 { background-color: rgba(79, 70, 229, 0.3); }
+    .bg-indigo-500\/12 { background-color: rgba(99, 102, 241, 0.12); }
+    .bg-indigo-500\/20 { background-color: rgba(99, 102, 241, 0.2); }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-emerald-600\/20 { background-color: rgba(5, 150, 105, 0.2); }
+    .bg-emerald-600\/25 { background-color: rgba(5, 150, 105, 0.25); }
+    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
+    .bg-amber-400\/20 { background-color: rgba(251, 191, 36, 0.2); }
+    .bg-rose-600 { background-color: #e11d48; }
+    .bg-rose-600\/20 { background-color: rgba(225, 29, 72, 0.2); }
+    .bg-blue-600\/20 { background-color: rgba(37, 99, 235, 0.2); }
+    .bg-blue-600\/25 { background-color: rgba(37, 99, 235, 0.25); }
+    .bg-sky-600\/20 { background-color: rgba(2, 132, 199, 0.2); }
+    .bg-sky-600\/25 { background-color: rgba(2, 132, 199, 0.25); }
+    .bg-yellow-500\/15 { background-color: rgba(234, 179, 8, 0.15); }
+
+    .bg-gradient-to-r { background-image: linear-gradient(to right, var(--grad-from), var(--grad-to)); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--grad-from), var(--grad-via, var(--grad-to)), var(--grad-to)); }
+    .from-indigo-500 { --grad-from: #6366f1; }
+    .from-indigo-600 { --grad-from: #4f46e5; }
+    .from-indigo-900\/60 { --grad-from: rgba(49, 46, 129, 0.6); }
+    .from-indigo-900\/70 { --grad-from: rgba(49, 46, 129, 0.7); }
+    .from-emerald-600 { --grad-from: #059669; }
+    .via-purple-500 { --grad-via: #a855f7; }
+    .via-slate-900 { --grad-via: #0f172a; }
+    .to-pink-500 { --grad-to: #ec4899; }
+    .to-purple-600 { --grad-to: #9333ea; }
+    .to-purple-900\/60 { --grad-to: rgba(88, 28, 135, 0.6); }
+    .to-purple-900\/70 { --grad-to: rgba(88, 28, 135, 0.7); }
+    .to-teal-600 { --grad-to: #0d9488; }
+    .bg-clip-text { -webkit-background-clip: text; background-clip: text; }
+    .text-transparent { color: transparent; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-indigo-200 { color: #c7d2fe; }
+    .text-indigo-300 { color: #a5b4fc; }
+    .text-indigo-300\/90 { color: rgba(165, 180, 252, 0.9); }
+    .text-emerald-200 { color: #a7f3d0; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-rose-300 { color: #fda4af; }
+    .text-blue-200 { color: #bfdbfe; }
+    .text-sky-200 { color: #bae6fd; }
+    .text-yellow-300 { color: #fde047; }
+
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55); }
+    .shadow-indigo-500\/25 { box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.25); }
+    .shadow-indigo-500\/30 { box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3); }
+    .shadow-indigo-600\/30 { box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3); }
+    .shadow-emerald-600\/20 { box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2); }
+
+    .transition { transition: all 0.2s ease; }
+    .transition-all { transition: all 0.15s ease; }
+    .duration-150 { transition-duration: 150ms; }
+    .hover\:bg-black:hover { background-color: #000000; }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:bg-slate-800:hover { background-color: #1e293b; }
+    .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+    .hover\:bg-indigo-600\/30:hover { background-color: rgba(79, 70, 229, 0.3); }
+    .hover\:bg-indigo-600\/45:hover { background-color: rgba(79, 70, 229, 0.45); }
+    .hover\:bg-indigo-600\/50:hover { background-color: rgba(79, 70, 229, 0.5); }
+    .hover\:bg-emerald-500:hover { background-color: #10b981; }
+    .hover\:bg-emerald-600\/35:hover { background-color: rgba(5, 150, 105, 0.35); }
+    .hover\:bg-emerald-600\/45:hover { background-color: rgba(5, 150, 105, 0.45); }
+    .hover\:bg-rose-600\/40:hover { background-color: rgba(225, 29, 72, 0.4); }
+    .hover\:bg-rose-600\/45:hover { background-color: rgba(225, 29, 72, 0.45); }
+    .hover\:bg-rose-600\/80:hover { background-color: rgba(225, 29, 72, 0.8); }
+    .hover\:bg-blue-600\/35:hover { background-color: rgba(37, 99, 235, 0.35); }
+    .hover\:bg-blue-600\/45:hover { background-color: rgba(37, 99, 235, 0.45); }
+    .hover\:bg-sky-600\/35:hover { background-color: rgba(2, 132, 199, 0.35); }
+    .hover\:bg-sky-600\/45:hover { background-color: rgba(2, 132, 199, 0.45); }
+    .hover\:border-indigo-500:hover { border-color: #6366f1; }
+    .hover\:border-indigo-500\/50:hover { border-color: rgba(99, 102, 241, 0.5); }
+    .hover\:border-indigo-400\/50:hover { border-color: rgba(129, 140, 248, 0.5); }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:text-indigo-300:hover { color: #a5b4fc; }
+    .hover\:text-emerald-300:hover { color: #6ee7b7; }
+    .hover\:text-amber-300:hover { color: #fcd34d; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .hover\:scale-110:hover { transform: scale(1.1); }
+    .focus\:border-indigo-500:focus { border-color: #6366f1; outline: none; }
+    .focus\:outline-none:focus { outline: none; }
+    .file\:mr-3::file-selector-button { margin-right: 0.75rem; }
+    .file\:py-2::file-selector-button { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .file\:px-3\.5::file-selector-button { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .file\:rounded-xl::file-selector-button { border-radius: 0.75rem; }
+    .file\:border-0::file-selector-button { border: 0; }
+    .file\:bg-slate-800::file-selector-button { background-color: #1e293b; }
+    .file\:text-slate-200::file-selector-button { color: #e2e8f0; }
+    .hover\:file\:bg-slate-700:hover::file-selector-button { background-color: #334155; }
+
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -473,7 +817,6 @@
         </div>
       </div>
 
-      <!-- ຊ່ອນເນື້ອໃນກ່ອນ ຈົນກວ່າຈະກົດປຸ່ມ -->
       <div id="footerPanelsContainer" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <section id="aboutSection" class="hidden bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -526,7 +869,7 @@
     </div>
   </footer>
 
-  <!-- Info Modal (About / Services / Privacy) -->
+  <!-- Info Modal -->
   <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4" onclick="if (event.target === this) closeInfoModal()">
     <div class="glass w-full max-w-xl rounded-3xl p-6 border border-slate-700 shadow-2xl max-h-[88vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
@@ -587,15 +930,17 @@
     const DEVICE_NAME_STORAGE_KEY = "vonggame_device_name_v1";
     const DEVICE_KEY_STORAGE_KEY = "vongstore_device_key_v1";
     const RATED_LOCKS_STORAGE_KEY = "vongstore_rated_device_locks_v1";
+    const SHOW_WORKER_BOX = false;
 
     const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
+    getAnalytics(app);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     let currentUser = null;
     let allGames = [];
     let workerItems = [];
+    let workerLoadedOnce = false;
     let selectedCategory = 'ທັງໝົດ';
     let searchQuery = '';
     let initialGameOpened = false;
@@ -604,7 +949,6 @@
     let currentGameReviews = [];
     let selectedStarRating = 0;
 
-    /* ---------------- Toggle Footer Sections (Hidden by Default) ---------------- */
     const FOOTER_SECTION_MAP = {
       about: { sectionId: 'aboutSection', btnId: 'toggleAboutBtn' },
       services: { sectionId: 'servicesSection', btnId: 'toggleServicesBtn' },
@@ -631,9 +975,7 @@
       });
       container.classList.toggle('hidden', !anyVisible);
 
-      if (shouldOpen) {
-        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      if (shouldOpen) section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -650,12 +992,8 @@
       items.forEach((el, idx) => {
         const delay = Math.min(idx, 6) * 70;
         el.style.setProperty('--reveal-delay', `${delay}ms`);
-        requestAnimationFrame(() => {
-          el.classList.add('is-visible');
-        });
-        if (revealObserver) {
-          revealObserver.unobserve(el);
-        }
+        requestAnimationFrame(() => el.classList.add('is-visible'));
+        if (revealObserver) revealObserver.unobserve(el);
       });
     }
 
@@ -663,19 +1001,11 @@
       revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !entry.target.classList.contains('is-visible')) {
-            if (!pendingBatch.includes(entry.target)) {
-              pendingBatch.push(entry.target);
-            }
+            if (!pendingBatch.includes(entry.target)) pendingBatch.push(entry.target);
           }
         });
-
-        if (pendingBatch.length > 0 && !batchTimer) {
-          batchTimer = requestAnimationFrame(flushRevealBatch);
-        }
-      }, {
-        threshold: 0.08,
-        rootMargin: '0px 0px -20px 0px'
-      });
+        if (pendingBatch.length > 0 && !batchTimer) batchTimer = requestAnimationFrame(flushRevealBatch);
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
     }
 
     function observeScrollReveals() {
@@ -684,7 +1014,6 @@
         items.forEach((el) => el.classList.add('is-visible'));
         return;
       }
-
       revealObserver.disconnect();
       pendingBatch = [];
 
@@ -692,20 +1021,14 @@
       items.forEach((el) => {
         if (!el.classList.contains('is-visible')) {
           const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.95) {
-            initialVisible.push(el);
-          } else {
-            revealObserver.observe(el);
-          }
+          if (rect.top < window.innerHeight * 0.95) initialVisible.push(el);
+          else revealObserver.observe(el);
         }
       });
-
       initialVisible.forEach((el, idx) => {
         const delay = Math.min(idx, 6) * 70;
         el.style.setProperty('--reveal-delay', `${delay}ms`);
-        requestAnimationFrame(() => {
-          el.classList.add('is-visible');
-        });
+        requestAnimationFrame(() => el.classList.add('is-visible'));
       });
     }
 
@@ -736,29 +1059,19 @@
       const ts = toTimestamp(value);
       if (!ts) return 'ບໍ່ລະບຸ ວ.ດ.ປີ';
       const d = new Date(ts);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = d.getFullYear();
-      return `${day}/${month}/${year}`;
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     }
 
     function formatDateTime(value) {
       const ts = toTimestamp(value);
       if (!ts) return 'ບໍ່ລະບຸເວລາ';
       const d = new Date(ts);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = d.getFullYear();
-      const hours = String(d.getHours()).padStart(2, '0');
-      const minutes = String(d.getMinutes()).padStart(2, '0');
-      return `${day}/${month}/${year} ${hours}:${minutes}`;
+      return `${formatDate(ts)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
     function isNewGame(value) {
       const ts = toTimestamp(value);
-      if (!ts) return false;
-      const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
-      return (Date.now() - ts) <= threeDaysMs;
+      return ts ? (Date.now() - ts) <= 3 * 24 * 60 * 60 * 1000 : false;
     }
 
     function escapeHTML(str = '') {
@@ -772,14 +1085,12 @@
       if (!trimmed) return '';
       try {
         const parsed = new URL(trimmed);
-        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-          return parsed.href;
-        }
-      } catch (_) {}
-      return '';
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch (_) {
+        return '';
+      }
     }
 
-    /* ---------------- Device Key & 1-Time Rating Lock ---------------- */
     function getOrCreateDeviceKey() {
       try {
         let key = localStorage.getItem(DEVICE_KEY_STORAGE_KEY);
@@ -797,38 +1108,23 @@
 
     function getRatedLocksMap() {
       try {
-        const raw = localStorage.getItem(RATED_LOCKS_STORAGE_KEY);
-        const obj = JSON.parse(raw || '{}');
+        const obj = JSON.parse(localStorage.getItem(RATED_LOCKS_STORAGE_KEY) || '{}');
         return obj && typeof obj === 'object' ? obj : {};
       } catch (_) {
         return {};
       }
     }
 
-    function getDeviceRatingLock(gameId) {
-      const map = getRatedLocksMap();
-      return map[gameId] || null;
-    }
-
-    function hasRatedGameOnDevice(gameId) {
-      return Boolean(getDeviceRatingLock(gameId));
-    }
+    function getDeviceRatingLock(gameId) { return getRatedLocksMap()[gameId] || null; }
+    function hasRatedGameOnDevice(gameId) { return Boolean(getDeviceRatingLock(gameId)); }
 
     function lockDeviceRatingKey(gameId, rating) {
-      const deviceKey = getOrCreateDeviceKey();
       const map = getRatedLocksMap();
-      map[gameId] = {
-        deviceKey,
-        rating: Number(rating) || 0,
-        lockedAt: Date.now()
-      };
-      try {
-        localStorage.setItem(RATED_LOCKS_STORAGE_KEY, JSON.stringify(map));
-      } catch (_) {}
+      map[gameId] = { deviceKey: getOrCreateDeviceKey(), rating: Number(rating) || 0, lockedAt: Date.now() };
+      try { localStorage.setItem(RATED_LOCKS_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
       return map[gameId];
     }
 
-    /* ---------------- Worker API (app=store) ---------------- */
     function getWorkerToken() {
       const input = document.getElementById('workerAdminTokenInput');
       const fromInput = (input?.value || '').trim();
@@ -836,11 +1132,7 @@
         try { sessionStorage.setItem(WORKER_TOKEN_STORAGE_KEY, fromInput); } catch (_) {}
         return fromInput;
       }
-      try {
-        return (sessionStorage.getItem(WORKER_TOKEN_STORAGE_KEY) || '').trim();
-      } catch (_) {
-        return '';
-      }
+      try { return (sessionStorage.getItem(WORKER_TOKEN_STORAGE_KEY) || '').trim(); } catch (_) { return ''; }
     }
 
     function initWorkerTokenInput() {
@@ -851,9 +1143,7 @@
         if (saved) input.value = saved;
       } catch (_) {}
       input.addEventListener('input', () => {
-        try {
-          sessionStorage.setItem(WORKER_TOKEN_STORAGE_KEY, input.value.trim());
-        } catch (_) {}
+        try { sessionStorage.setItem(WORKER_TOKEN_STORAGE_KEY, input.value.trim()); } catch (_) {}
       });
     }
 
@@ -869,9 +1159,7 @@
         addFormEl.classList.toggle('hidden', !isAdmin);
         addFormEl.classList.toggle('grid', isAdmin);
       }
-      if (tokenInputEl) {
-        tokenInputEl.classList.toggle('hidden', !isAdmin);
-      }
+      if (tokenInputEl) tokenInputEl.classList.toggle('hidden', !isAdmin);
 
       if (badgeEl) {
         badgeEl.textContent = `${workerItems.length} ລາຍການ`;
@@ -890,21 +1178,10 @@
             <div class="min-w-0 space-y-1">
               <div class="font-bold text-white truncate">${escapeHTML(item.title || '')}</div>
               <div class="text-slate-300 break-words">${escapeHTML(item.detail || '')}</div>
-              ${
-                validUrl
-                  ? `<a href="${escapeHTML(validUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-indigo-300 hover:underline">🔗 ເປີດລິ້ງ</a>`
-                  : ''
-              }
+              ${validUrl ? `<a href="${escapeHTML(validUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-indigo-300 hover:underline">🔗 ເປີດລິ້ງ</a>` : ''}
               <div class="text-[11px] text-slate-500">ອັບເດດ: ${escapeHTML(formatDate(item.updatedAt || item.createdAt))}</div>
             </div>
-            ${
-              isAdmin
-                ? `<button type="button" onclick="deleteWorkerItem('${encodeURIComponent(item.id)}')"
-                    class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600/45 text-rose-300 text-[11px] font-semibold cursor-pointer">
-                    ລົບ
-                  </button>`
-                : ''
-            }
+            ${isAdmin ? `<button type="button" onclick="deleteWorkerItem('${encodeURIComponent(item.id)}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600/45 text-rose-300 text-[11px] font-semibold cursor-pointer">ລົບ</button>` : ''}
           </div>
         `;
       }).join('');
@@ -916,16 +1193,12 @@
         badgeEl.textContent = 'ກຳລັງໂຫລດ...';
         badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700';
       }
-
       try {
-        const res = await fetch(`${WORKER_API_BASE}?app=${encodeURIComponent(WORKER_APP_NAME)}`, {
-          cache: 'no-store'
-        });
+        const res = await fetch(`${WORKER_API_BASE}?app=${encodeURIComponent(WORKER_APP_NAME)}`, { cache: 'no-store' });
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         workerItems = Array.isArray(data.items) ? data.items : [];
+        workerLoadedOnce = true;
         renderWorkerItems();
       } catch (err) {
         console.error('Worker GET error:', err);
@@ -934,19 +1207,14 @@
           badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-600/20 text-rose-300 border border-rose-500/30';
         }
         const listEl = document.getElementById('workerItemsList');
-        if (listEl) {
-          listEl.innerHTML = `<div class="text-rose-300 col-span-full">ໂຫລດຂໍ້ມູນຈາກ Worker API ບໍ່ສຳເລັດ: ${escapeHTML(err.message)}</div>`;
-        }
+        if (listEl) listEl.innerHTML = `<div class="text-rose-300 col-span-full">ໂຫລດຂໍ້ມູນຈາກ Worker API ບໍ່ສຳເລັດ: ${escapeHTML(err.message)}</div>`;
       }
     };
 
     document.getElementById('workerAddForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const token = getWorkerToken();
-      if (!token) {
-        showToast('ກະລຸນາໃສ່ ADMIN_TOKEN ຂອງ Worker API ກ່ອນ', true);
-        return;
-      }
+      if (!token) return showToast('ກະລຸນາໃສ່ ADMIN_TOKEN ຂອງ Worker API ກ່ອນ', true);
 
       const titleInput = document.getElementById('workerItemTitle');
       const detailInput = document.getElementById('workerItemDetail');
@@ -957,84 +1225,55 @@
       try {
         const res = await fetch(`${WORKER_API_BASE}?app=${encodeURIComponent(WORKER_APP_NAME)}`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`,
-            'X-Admin-Token': token
-          },
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`, 'X-Admin-Token': token },
           body: JSON.stringify({ app: WORKER_APP_NAME, title, detail })
         });
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         titleInput.value = '';
         detailInput.value = '';
         showToast('ບັນທຶກລົງ Worker API ສຳເລັດແລ້ວ!');
         await window.loadWorkerItems();
       } catch (err) {
-        console.error('Worker POST error:', err);
         showToast(`ບັນທຶກ Worker API ບໍ່ສຳເລັດ: ${err.message}`, true);
       }
     });
 
     window.deleteWorkerItem = async (encodedId) => {
       const token = getWorkerToken();
-      if (!token) {
-        showToast('ກະລຸນາໃສ່ ADMIN_TOKEN ຂອງ Worker API ກ່ອນ', true);
-        return;
-      }
+      if (!token) return showToast('ກະລຸນາໃສ່ ADMIN_TOKEN ຂອງ Worker API ກ່ອນ', true);
       const id = decodeURIComponent(encodedId);
       if (!confirm('ຕ້ອງການລົບລາຍການນີ້ອອກຈາກ Worker API ແທ້ບໍ່?')) return;
 
       try {
-        const res = await fetch(
-          `${WORKER_API_BASE}/${encodeURIComponent(id)}?app=${encodeURIComponent(WORKER_APP_NAME)}`,
-          {
-            method: 'DELETE',
-            headers: {
-              'Authorization': `Bearer ${token}`,
-              'X-Admin-Token': token
-            }
-          }
-        );
+        const res = await fetch(`${WORKER_API_BASE}/${encodeURIComponent(id)}?app=${encodeURIComponent(WORKER_APP_NAME)}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${token}`, 'X-Admin-Token': token }
+        });
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         showToast('ລົບລາຍການອອກຈາກ Worker API ແລ້ວ');
         await window.loadWorkerItems();
       } catch (err) {
-        console.error('Worker DELETE error:', err);
         showToast(`ລົບ Worker API ບໍ່ສຳເລັດ: ${err.message}`, true);
       }
     };
 
-    /* ---------------- Reviews & Download Tracking ---------------- */
     function getDownloadedSet() {
       try {
-        const raw = localStorage.getItem(DOWNLOADED_STORAGE_KEY);
-        const arr = JSON.parse(raw || '[]');
+        const arr = JSON.parse(localStorage.getItem(DOWNLOADED_STORAGE_KEY) || '[]');
         return new Set(Array.isArray(arr) ? arr : []);
-      } catch (_) {
-        return new Set();
-      }
+      } catch (_) { return new Set(); }
     }
 
     function markGameDownloaded(gameId) {
       const set = getDownloadedSet();
       set.add(gameId);
-      try {
-        localStorage.setItem(DOWNLOADED_STORAGE_KEY, JSON.stringify([...set]));
-      } catch (_) {}
-      if (activeDetailGameId === gameId) {
-        updateReviewAccessUI(gameId);
-      }
+      try { localStorage.setItem(DOWNLOADED_STORAGE_KEY, JSON.stringify([...set])); } catch (_) {}
+      if (activeDetailGameId === gameId) updateReviewAccessUI(gameId);
     }
 
-    function hasDownloadedGame(gameId) {
-      return getDownloadedSet().has(gameId);
-    }
+    function hasDownloadedGame(gameId) { return getDownloadedSet().has(gameId); }
 
     function detectPhoneHint() {
       try {
@@ -1049,35 +1288,22 @@
 
     window.setDevicePreset = (preset) => {
       const input = document.getElementById('reviewerDevice');
-      if (input) {
-        input.value = preset;
-        input.focus();
-      }
+      if (input) { input.value = preset; input.focus(); }
     };
 
     function setStarSelection(stars) {
       selectedStarRating = stars;
-      const buttons = document.querySelectorAll('#starSelector .star-btn');
-      buttons.forEach((btn) => {
+      document.querySelectorAll('#starSelector .star-btn').forEach((btn) => {
         const val = Number(btn.dataset.star || 0);
-        if (val <= stars) {
-          btn.classList.remove('text-slate-600');
-          btn.classList.add('text-amber-400');
-        } else {
-          btn.classList.remove('text-amber-400');
-          btn.classList.add('text-slate-600');
-        }
+        btn.classList.toggle('text-amber-400', val <= stars);
+        btn.classList.toggle('text-slate-600', val > stars);
       });
       const label = document.getElementById('selectedStarText');
-      if (label) {
-        label.textContent = stars > 0 ? `${stars}/5 ດາວ` : '0/5 ດາວ';
-      }
+      if (label) label.textContent = stars > 0 ? `${stars}/5 ດາວ` : '0/5 ດາວ';
     }
 
     document.querySelectorAll('#starSelector .star-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setStarSelection(Number(btn.dataset.star || 0));
-      });
+      btn.addEventListener('click', () => setStarSelection(Number(btn.dataset.star || 0)));
     });
 
     function updateReviewAccessUI(gameId) {
@@ -1096,32 +1322,24 @@
         lockedBox.classList.add('hidden');
         reviewForm.classList.add('hidden');
         keyLockedBox.classList.remove('hidden');
-        if (keyMeta) {
-          keyMeta.textContent = `Key: ${lockInfo.deviceKey || getOrCreateDeviceKey()} • ລັອກເມື່ອ: ${formatDateTime(lockInfo.lockedAt)}`;
-        }
+        if (keyMeta) keyMeta.textContent = `Key: ${lockInfo.deviceKey || getOrCreateDeviceKey()} • ລັອກເມື່ອ: ${formatDateTime(lockInfo.lockedAt)}`;
         return;
       }
 
       keyLockedBox.classList.add('hidden');
-
       if (downloaded) {
         statusTag.textContent = '✅ ດາວໂຫລດແລ້ວໃນເຄື່ອງນີ້ (ໃຫ້ດາວໄດ້ 1 ຄັ້ງ)';
         statusTag.className = 'text-xs font-semibold text-emerald-300';
         lockedBox.classList.add('hidden');
         reviewForm.classList.remove('hidden');
-
         const devInput = document.getElementById('reviewerDevice');
-        if (devInput && !devInput.value.trim()) {
-          devInput.value = detectPhoneHint();
-        }
+        if (devInput && !devInput.value.trim()) devInput.value = detectPhoneHint();
       } else {
         statusTag.textContent = '📱 ຍັງບໍ່ໄດ້ດາວໂຫລດໃນເຄື່ອງນີ້';
         statusTag.className = 'text-xs text-slate-400';
         lockedBox.classList.remove('hidden');
         reviewForm.classList.add('hidden');
-        if (unlockBtn) {
-          unlockBtn.onclick = () => window.downloadGame(gameId);
-        }
+        if (unlockBtn) unlockBtn.onclick = () => window.downloadGame(gameId);
       }
     }
 
@@ -1135,21 +1353,13 @@
       const countLabel = document.getElementById('reviewCountLabel');
       const ratingBadge = document.getElementById('detailRatingBadge');
       const isAdmin = Boolean(currentUser);
-
       const totalCount = currentGameReviews.length;
       const avgRating = totalCount > 0
-        ? (currentGameReviews.reduce((sum, item) => sum + (Number(item.rating) || 0), 0) / totalCount)
+        ? currentGameReviews.reduce((sum, item) => sum + (Number(item.rating) || 0), 0) / totalCount
         : 0;
 
-      if (countLabel) {
-        countLabel.textContent = `${totalCount} ຄອມເມັນ`;
-      }
-      if (ratingBadge) {
-        ratingBadge.textContent = totalCount > 0
-          ? `⭐ ${avgRating.toFixed(1)} (${totalCount} ຣີວິວ)`
-          : '⭐ ຍັງບໍ່ມີຄະແນນ';
-      }
-
+      if (countLabel) countLabel.textContent = `${totalCount} ຄອມເມັນ`;
+      if (ratingBadge) ratingBadge.textContent = totalCount > 0 ? `⭐ ${avgRating.toFixed(1)} (${totalCount} ຣີວິວ)` : '⭐ ຍັງບໍ່ມີຄະແນນ';
       if (!listEl) return;
 
       if (totalCount === 0) {
@@ -1157,93 +1367,61 @@
         return;
       }
 
-      listEl.innerHTML = currentGameReviews.map((rev) => {
-        const revDate = formatDate(rev.createdAt);
-        const starsText = renderStarIcons(rev.rating);
-        return `
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold text-white">📱 ${escapeHTML(rev.deviceName || 'ໂທລະສັບມືຖື')}</span>
-                <span class="text-xs text-amber-400 tracking-wider">${starsText}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] text-slate-400">${escapeHTML(revDate)}</span>
-                ${
-                  isAdmin
-                    ? `<button type="button" onclick="deleteGameReview('${rev.id}')" title="ລົບຄອມເມັນ"
-                        class="text-[11px] px-2 py-0.5 rounded bg-rose-600/20 hover:bg-rose-600/45 text-rose-300 cursor-pointer">
-                        ລົບ
-                      </button>`
-                    : ''
-                }
-              </div>
+      listEl.innerHTML = currentGameReviews.map((rev) => `
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-white">📱 ${escapeHTML(rev.deviceName || 'ໂທລະສັບມືຖື')}</span>
+              <span class="text-xs text-amber-400 tracking-wider">${renderStarIcons(rev.rating)}</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHTML(rev.comment || '')}</p>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-slate-400">${escapeHTML(formatDate(rev.createdAt))}</span>
+              ${isAdmin ? `<button type="button" onclick="deleteGameReview('${rev.id}')" class="text-[11px] px-2 py-0.5 rounded bg-rose-600/20 hover:bg-rose-600/45 text-rose-300 cursor-pointer">ລົບ</button>` : ''}
+            </div>
           </div>
-        `;
-      }).join('');
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHTML(rev.comment || '')}</p>
+        </div>
+      `).join('');
     }
 
     function subscribeGameReviews(gameId) {
-      if (activeReviewsUnsub) {
-        activeReviewsUnsub();
-        activeReviewsUnsub = null;
-      }
+      if (activeReviewsUnsub) { activeReviewsUnsub(); activeReviewsUnsub = null; }
       currentGameReviews = [];
       renderCommentsList();
 
-      const reviewsRef = collection(db, 'games', gameId, 'reviews');
-      activeReviewsUnsub = onSnapshot(reviewsRef, async (snap) => {
+      activeReviewsUnsub = onSnapshot(collection(db, 'games', gameId, 'reviews'), (snap) => {
         currentGameReviews = snap.docs
           .map((d) => ({ id: d.id, ...d.data() }))
           .sort((a, b) => toTimestamp(b.createdAt) - toTimestamp(a.createdAt));
-
         renderCommentsList();
 
         const count = currentGameReviews.length;
-        const avg = count > 0
-          ? Number((currentGameReviews.reduce((s, r) => s + (Number(r.rating) || 0), 0) / count).toFixed(1))
-          : 0;
-
+        const avg = count > 0 ? Number((currentGameReviews.reduce((s, r) => s + (Number(r.rating) || 0), 0) / count).toFixed(1)) : 0;
         const gameObj = allGames.find((g) => g.id === gameId);
         if (gameObj) {
           gameObj.ratingAvg = avg;
           gameObj.ratingCount = count;
           const cardRatingEl = document.getElementById(`cardRating-${gameId}`);
-          if (cardRatingEl) {
-            cardRatingEl.textContent = count > 0 ? `⭐ ${avg.toFixed(1)} (${count})` : '⭐ 0.0';
-          }
+          if (cardRatingEl) cardRatingEl.textContent = count > 0 ? `⭐ ${avg.toFixed(1)} (${count})` : '⭐ 0.0';
         }
       }, (err) => {
         console.error('Reviews listener error:', err);
         const listEl = document.getElementById('commentsList');
-        if (listEl) {
-          listEl.innerHTML = `<div class="text-xs text-rose-300 text-center py-3">ບໍ່ສາມາດໂຫລດຄອມເມັນໄດ້</div>`;
-        }
+        if (listEl) listEl.innerHTML = `<div class="text-xs text-rose-300 text-center py-3">ບໍ່ສາມາດໂຫລດຄອມເມັນໄດ້</div>`;
       });
     }
 
     window.deleteGameReview = async (reviewId) => {
       if (!currentUser || !activeDetailGameId) return;
       if (!confirm('ຕ້ອງການລົບຄອມເມັນນີ້ແທ້ບໍ່?')) return;
-
       try {
         await deleteDoc(doc(db, 'games', activeDetailGameId, 'reviews', reviewId));
         const remaining = currentGameReviews.filter((r) => r.id !== reviewId);
         const nextCount = remaining.length;
-        const nextAvg = nextCount > 0
-          ? Number((remaining.reduce((s, r) => s + (Number(r.rating) || 0), 0) / nextCount).toFixed(1))
-          : 0;
-        try {
-          await updateDoc(doc(db, 'games', activeDetailGameId), {
-            ratingAvg: nextAvg,
-            ratingCount: nextCount
-          });
-        } catch (_) {}
+        const nextAvg = nextCount > 0 ? Number((remaining.reduce((s, r) => s + (Number(r.rating) || 0), 0) / nextCount).toFixed(1)) : 0;
+        try { await updateDoc(doc(db, 'games', activeDetailGameId), { ratingAvg: nextAvg, ratingCount: nextCount }); } catch (_) {}
         showToast('ລົບຄອມເມັນແລ້ວ');
       } catch (err) {
-        console.error('Delete review failed:', err);
         showToast('ລົບຄອມເມັນບໍ່ສຳເລັດ', true);
       }
     };
@@ -1251,84 +1429,54 @@
     document.getElementById('reviewForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!activeDetailGameId) return;
-
       if (hasRatedGameOnDevice(activeDetailGameId)) {
         showToast('ເຄື່ອງນີ້ໄດ້ໃຫ້ດາວເກມນີ້ຄົບ 1 ຄັ້ງແລ້ວ (ກະແຈຖືກລັອກ)', true);
         updateReviewAccessUI(activeDetailGameId);
         return;
       }
-
       if (!hasDownloadedGame(activeDetailGameId)) {
         showToast('ກະລຸນາດາວໂຫລດເກມໃນເຄື່ອງນີ້ກ່ອນຈຶ່ງໃຫ້ດາວ ແລະ ຄອມເມັນໄດ້', true);
         updateReviewAccessUI(activeDetailGameId);
         return;
       }
-
-      if (selectedStarRating < 1 || selectedStarRating > 5) {
-        showToast('ກະລຸນາເລືອກດາວ 1 ຫາ 5 ດາວກ່ອນ', true);
-        return;
-      }
+      if (selectedStarRating < 1 || selectedStarRating > 5) return showToast('ກະລຸນາເລືອກດາວ 1 ຫາ 5 ດາວກ່ອນ', true);
 
       const deviceInput = document.getElementById('reviewerDevice');
       const commentInput = document.getElementById('reviewComment');
       const submitBtn = document.getElementById('reviewSubmitBtn');
-
       const deviceName = deviceInput.value.trim();
       const comment = commentInput.value.trim();
-
-      if (!deviceName) {
-        showToast('ກະລຸນາປ້ອນຊື່ ຫຼື ຮຸ່ນໂທລະສັບ', true);
-        deviceInput.focus();
-        return;
-      }
-      if (!comment) {
-        showToast('ກະລຸນາພິມຄອມເມັນກ່ອນສົ່ງ', true);
-        commentInput.focus();
-        return;
-      }
+      if (!deviceName) return showToast('ກະລຸນາປ້ອນຊື່ ຫຼື ຮຸ່ນໂທລະສັບ', true);
+      if (!comment) return showToast('ກະລຸນາພິມຄອມເມັນກ່ອນສົ່ງ', true);
 
       submitBtn.disabled = true;
       try {
-        try {
-          localStorage.setItem(DEVICE_NAME_STORAGE_KEY, deviceName);
-        } catch (_) {}
-
-        const deviceKey = getOrCreateDeviceKey();
+        try { localStorage.setItem(DEVICE_NAME_STORAGE_KEY, deviceName); } catch (_) {}
         const now = Date.now();
         await addDoc(collection(db, 'games', activeDetailGameId, 'reviews'), {
           rating: selectedStarRating,
           deviceName,
-          deviceKey,
+          deviceKey: getOrCreateDeviceKey(),
           comment,
           createdAt: now
         });
-
         lockDeviceRatingKey(activeDetailGameId, selectedStarRating);
-
         const nextCount = currentGameReviews.length + 1;
         const totalStars = currentGameReviews.reduce((s, r) => s + (Number(r.rating) || 0), 0) + selectedStarRating;
         const nextAvg = Number((totalStars / nextCount).toFixed(1));
-
-        try {
-          await updateDoc(doc(db, 'games', activeDetailGameId), {
-            ratingAvg: nextAvg,
-            ratingCount: nextCount
-          });
-        } catch (_) {}
+        try { await updateDoc(doc(db, 'games', activeDetailGameId), { ratingAvg: nextAvg, ratingCount: nextCount }); } catch (_) {}
 
         commentInput.value = '';
         setStarSelection(0);
         updateReviewAccessUI(activeDetailGameId);
         showToast('ສົ່ງດາວສຳເລັດ — ລະບົບໄດ້ລັອກກະແຈສຳລັບເຄື່ອງນີ້ແລ້ວ!');
       } catch (err) {
-        console.error('Submit review failed:', err);
         showToast('ບໍ່ສາມາດສົ່ງຄອມເມັນໄດ້', true);
       } finally {
         submitBtn.disabled = false;
       }
     });
 
-    /* ---------------- Share & Modal ---------------- */
     function getGameShareUrl(game) {
       const url = new URL(window.location.href);
       url.searchParams.set('game', game.id);
@@ -1336,19 +1484,16 @@
     }
 
     function getGameShareText(game) {
-      const ver = game.version ? ` v${game.version}` : '';
-      return `ດາວໂຫລດເກມ ${game.name || 'APK'}${ver} ໄດ້ທີ່ ວົງ ສະໂຕລ:`;
+      return `ດາວໂຫລດເກມ ${game.name || 'APK'}${game.version ? ` v${game.version}` : ''} ໄດ້ທີ່ ວົງ ສະໂຕລ:`;
     }
 
     window.copyGameLink = async (id) => {
       const game = allGames.find((g) => g.id === id);
       if (!game) return;
       const shareUrl = getGameShareUrl(game);
-
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(shareUrl);
-        } else {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareUrl);
+        else {
           const tempInput = document.createElement('input');
           tempInput.value = shareUrl;
           document.body.appendChild(tempInput);
@@ -1357,8 +1502,7 @@
           tempInput.remove();
         }
         showToast(`ກັອບປີ້ລິ້ງເກມ "${game.name}" ແລ້ວ!`);
-      } catch (err) {
-        console.error('Copy failed:', err);
+      } catch (_) {
         showToast('ບໍ່ສາມາດກັອບປີ້ລິ້ງໄດ້', true);
       }
     };
@@ -1366,21 +1510,12 @@
     window.nativeShareGame = async (id) => {
       const game = allGames.find((g) => g.id === id);
       if (!game) return;
-      const shareUrl = getGameShareUrl(game);
-      const shareText = getGameShareText(game);
-
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: `${game.name} - ວົງ ສະໂຕລ`,
-            text: shareText,
-            url: shareUrl
-          });
+          await navigator.share({ title: `${game.name} - ວົງ ສະໂຕລ`, text: getGameShareText(game), url: getGameShareUrl(game) });
           showToast('ແຊເກມສຳເລັດແລ້ວ!');
         } catch (err) {
-          if (err && err.name !== 'AbortError') {
-            await window.copyGameLink(id);
-          }
+          if (err && err.name !== 'AbortError') await window.copyGameLink(id);
         }
       } else {
         await window.copyGameLink(id);
@@ -1392,25 +1527,17 @@
       if (!game) return;
       const shareUrl = encodeURIComponent(getGameShareUrl(game));
       const shareText = encodeURIComponent(`${getGameShareText(game)} ${getGameShareUrl(game)}`);
-
-      let targetUrl = '';
-      if (platform === 'facebook') {
-        targetUrl = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
-      } else if (platform === 'whatsapp') {
-        targetUrl = `https://api.whatsapp.com/send?text=${shareText}`;
-      } else if (platform === 'telegram') {
-        targetUrl = `https://t.me/share/url?url=${shareUrl}&text=${encodeURIComponent(getGameShareText(game))}`;
-      }
-
-      if (targetUrl) {
-        window.open(targetUrl, '_blank', 'noopener,noreferrer');
-      }
+      const map = {
+        facebook: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
+        whatsapp: `https://api.whatsapp.com/send?text=${shareText}`,
+        telegram: `https://t.me/share/url?url=${shareUrl}&text=${encodeURIComponent(getGameShareText(game))}`
+      };
+      if (map[platform]) window.open(map[platform], '_blank', 'noopener,noreferrer');
     };
 
     window.openDetailModal = (id) => {
       const game = allGames.find((g) => g.id === id);
       if (!game) return;
-
       activeDetailGameId = id;
       setStarSelection(0);
 
@@ -1418,29 +1545,17 @@
       const coverFallback = document.getElementById('detailCoverFallback');
       const safeCover = safeExternalUrl(game.coverUrl);
       if (safeCover) {
-        coverImg.src = safeCover;
-        coverImg.alt = game.name || '';
-        coverImg.classList.remove('hidden');
-        coverFallback.classList.add('hidden');
+        coverImg.src = safeCover; coverImg.alt = game.name || '';
+        coverImg.classList.remove('hidden'); coverFallback.classList.add('hidden');
       } else {
-        coverImg.src = '';
-        coverImg.alt = '';
-        coverImg.classList.add('hidden');
-        coverFallback.classList.remove('hidden');
+        coverImg.src = ''; coverImg.alt = '';
+        coverImg.classList.add('hidden'); coverFallback.classList.remove('hidden');
       }
 
       const uploadedDateStr = formatDate(game.createdAt);
-      const dateBadge = document.getElementById('detailDateBadge');
-      dateBadge.textContent = isNewGame(game.createdAt)
-        ? `🆕 ອັບໃໝ່ • ${uploadedDateStr}`
-        : `📅 ອັບວັນທີ ${uploadedDateStr}`;
-
+      document.getElementById('detailDateBadge').textContent = isNewGame(game.createdAt) ? `🆕 ອັບໃໝ່ • ${uploadedDateStr}` : `📅 ອັບວັນທີ ${uploadedDateStr}`;
       const updatedEl = document.getElementById('detailUpdatedAt');
-      if (updatedEl) {
-        updatedEl.textContent = game.updatedAt
-          ? `${formatDateTime(game.updatedAt)} (ອັບເດດແລ້ວ)`
-          : `${formatDateTime(game.createdAt)} (ຕາມເວລາອັບໂຫລດ)`;
-      }
+      if (updatedEl) updatedEl.textContent = game.updatedAt ? `${formatDateTime(game.updatedAt)} (ອັບເດດແລ້ວ)` : `${formatDateTime(game.createdAt)} (ຕາມເວລາອັບໂຫລດ)`;
 
       document.getElementById('detailCategory').textContent = game.category || 'ອື່ນໆ';
       document.getElementById('detailVersion').textContent = `v${game.version || '1.0.0'}`;
@@ -1453,15 +1568,12 @@
 
       const shareUrl = encodeURIComponent(getGameShareUrl(game));
       const shareText = encodeURIComponent(`${getGameShareText(game)} ${getGameShareUrl(game)}`);
-
       document.getElementById('detailCopyBtn').onclick = () => window.copyGameLink(game.id);
       document.getElementById('detailNativeShareBtn').onclick = () => window.nativeShareGame(game.id);
       document.getElementById('detailShareFb').href = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
       document.getElementById('detailShareWa').href = `https://api.whatsapp.com/send?text=${shareText}`;
       document.getElementById('detailShareTg').href = `https://t.me/share/url?url=${shareUrl}&text=${encodeURIComponent(getGameShareText(game))}`;
-
-      const dlBtn = document.getElementById('detailDownloadBtn');
-      dlBtn.onclick = () => downloadGame(game.id);
+      document.getElementById('detailDownloadBtn').onclick = () => downloadGame(game.id);
 
       updateReviewAccessUI(game.id);
       subscribeGameReviews(game.id);
@@ -1473,25 +1585,15 @@
 
     window.closeDetailModal = () => {
       const modal = document.getElementById('detailModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
       activeDetailGameId = null;
-      if (activeReviewsUnsub) {
-        activeReviewsUnsub();
-        activeReviewsUnsub = null;
-      }
+      if (activeReviewsUnsub) { activeReviewsUnsub(); activeReviewsUnsub = null; }
     };
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeDetailModal();
-        closeLoginModal();
-        closeUploadModal();
-        closeInfoModal();
-      }
+      if (e.key === 'Escape') { closeDetailModal(); closeLoginModal(); closeUploadModal(); closeInfoModal(); }
     });
 
-    /* ---------------- Admin Auth & Upload ---------------- */
     function updateAdminUI() {
       const isAdmin = Boolean(currentUser);
       const badge = document.getElementById('adminStatusBadge');
@@ -1521,43 +1623,29 @@
       }
 
       renderWorkerItems();
-      if (activeDetailGameId) {
-        renderCommentsList();
-      }
+      if (activeDetailGameId) renderCommentsList();
     }
 
     window.openLoginModal = () => {
       const modal = document.getElementById('loginModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
       document.getElementById('adminPass').value = '';
     };
-
     window.closeLoginModal = () => {
       const modal = document.getElementById('loginModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     };
-
-    window.logoutAdmin = async () => {
-      await signOut(auth);
-      closeUploadModal();
-      showToast('ອອກຈາກລະບົບແລ້ວ');
-    };
+    window.logoutAdmin = async () => { await signOut(auth); closeUploadModal(); showToast('ອອກຈາກລະບົບແລ້ວ'); };
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('adminEmail').value.trim();
-      const pass = document.getElementById('adminPass').value;
       const btn = document.getElementById('loginSubmitBtn');
       btn.disabled = true;
-
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
+        await signInWithEmailAndPassword(auth, document.getElementById('adminEmail').value.trim(), document.getElementById('adminPass').value);
         closeLoginModal();
         showToast('ເຂົ້າສູ່ລະບົບ Admin ສຳເລັດ!');
-      } catch (err) {
-        console.error(err);
+      } catch (_) {
         showToast('ອີເມວ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ', true);
       } finally {
         btn.disabled = false;
@@ -1565,20 +1653,14 @@
     });
 
     window.openUploadModal = () => {
-      if (!currentUser) {
-        showToast('ກະລຸນາ Login ເປັນ Admin ກ່ອນ', true);
-        openLoginModal();
-        return;
-      }
+      if (!currentUser) { showToast('ກະລຸນາ Login ເປັນ Admin ກ່ອນ', true); openLoginModal(); return; }
       const modal = document.getElementById('uploadModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     };
 
     window.closeUploadModal = () => {
       const modal = document.getElementById('uploadModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
       document.getElementById('uploadForm').reset();
       document.getElementById('apkFileLabel').textContent = 'ຄລິກເພື່ອເລືອກໄຟລ໌ .apk';
       document.getElementById('uploadProgressBox').classList.add('hidden');
@@ -1600,10 +1682,7 @@
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => {
-          const base64 = String(reader.result || '').split(',')[1] || '';
-          resolve(base64);
-        };
+        reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
@@ -1611,10 +1690,7 @@
 
     document.getElementById('uploadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser) {
-        showToast('ກະລຸນາ Login ເປັນ Admin ກ່ອນ', true);
-        return;
-      }
+      if (!currentUser) return showToast('ກະລຸນາ Login ເປັນ Admin ກ່ອນ', true);
 
       const apkFile = document.getElementById('apkFileInput').files[0];
       const coverFile = document.getElementById('coverInput').files[0];
@@ -1623,18 +1699,9 @@
       const category = document.getElementById('gameCategory').value;
       const desc = document.getElementById('gameDesc').value.trim() || 'ເກມມືຖື Android ພ້ອມຕິດຕັ້ງ.';
 
-      if (!name) {
-        showToast('ກະລຸນາປ້ອນຊື່ເກມ', true);
-        return;
-      }
-      if (!apkFile) {
-        showToast('ກະລຸນາເລືອກໄຟລ໌ເກມ (.apk) ກ່ອນ', true);
-        return;
-      }
-      if (apkFile.size > 35 * 1024 * 1024) {
-        showToast('ໄຟລ໌ APK ຄວນມີຂະໜາດບໍ່ເກີນ 35 MB', true);
-        return;
-      }
+      if (!name) return showToast('ກະລຸນາປ້ອນຊື່ເກມ', true);
+      if (!apkFile) return showToast('ກະລຸນາເລືອກໄຟລ໌ເກມ (.apk) ກ່ອນ', true);
+      if (apkFile.size > 35 * 1024 * 1024) return showToast('ໄຟລ໌ APK ຄວນມີຂະໜາດບໍ່ເກີນ 35 MB', true);
 
       const submitBtn = document.getElementById('submitBtn');
       submitBtn.disabled = true;
@@ -1664,41 +1731,30 @@
             coverMimeType: coverFile ? coverFile.type : ''
           })
         });
-
         const result = await res.json();
-        if (!result.success) {
-          throw new Error(result.error || 'DATA upload failed');
-        }
+        if (!result.success) throw new Error(result.error || 'DATA upload failed');
 
         document.getElementById('uploadStatusText').textContent = 'ກຳລັງບັນທຶກຂໍ້ມູນເກມ...';
         document.getElementById('uploadPercent').textContent = '90%';
         document.getElementById('uploadBar').style.width = '90%';
 
         await addDoc(collection(db, 'games'), {
-          name,
-          version,
-          category,
-          desc,
+          name, version, category, desc,
           fileName: apkFile.name.toLowerCase().endsWith('.apk') ? apkFile.name : `${name}.apk`,
           fileSize: apkFile.size,
           apkUrl: result.apkUrl,
           apkPath: result.apkId || '',
           coverUrl: result.coverUrl || '',
           coverPath: result.coverId || '',
-          downloads: 0,
-          ratingAvg: 0,
-          ratingCount: 0,
-          createdAt: stamp,
-          updatedAt: stamp
+          downloads: 0, ratingAvg: 0, ratingCount: 0,
+          createdAt: stamp, updatedAt: stamp
         });
 
         document.getElementById('uploadPercent').textContent = '100%';
         document.getElementById('uploadBar').style.width = '100%';
-
         closeUploadModal();
         showToast(`ອັບໂຫລດ "${name}" ຂຶ້ນ DATA ສຳເລັດແລ້ວ!`);
       } catch (err) {
-        console.error('Upload error:', err);
         showToast(`ອັບໂຫລດບໍ່ສຳເລັດ: ${err.message}`, true);
       } finally {
         submitBtn.disabled = false;
@@ -1708,13 +1764,9 @@
     window.downloadGame = async (id) => {
       const game = allGames.find((g) => g.id === id);
       const safeApk = safeExternalUrl(game?.apkUrl || '');
-      if (!game || !safeApk) {
-        showToast('ບໍ່ພົບລິ້ງດາວໂຫລດ APK ທີ່ຖືກຕ້ອງ', true);
-        return;
-      }
+      if (!game || !safeApk) return showToast('ບໍ່ພົບລິ້ງດາວໂຫລດ APK ທີ່ຖືກຕ້ອງ', true);
 
       markGameDownloaded(id);
-
       const a = document.createElement('a');
       a.href = safeApk;
       a.download = game.fileName || `${game.name}.apk`;
@@ -1724,34 +1776,22 @@
       a.click();
       a.remove();
 
-      try {
-        await updateDoc(doc(db, 'games', id), { downloads: increment(1) });
-      } catch (err) {
-        console.warn('Update download count failed:', err);
-      }
+      try { await updateDoc(doc(db, 'games', id), { downloads: increment(1) }); } catch (_) {}
       showToast(`ກຳລັງດາວໂຫລດ ${game.fileName} — ສາມາດໃຫ້ດາວ ແລະ ຄອມເມັນໄດ້ແລ້ວ!`);
     };
 
     window.deleteGame = async (id, encodedName) => {
-      if (!currentUser) {
-        showToast('ສະເພາະ Admin ເທົ່ານັ້ນທີ່ລົບເກມໄດ້', true);
-        return;
-      }
+      if (!currentUser) return showToast('ສະເພາະ Admin ເທົ່ານັ້ນທີ່ລົບເກມໄດ້', true);
       const name = decodeURIComponent(encodedName || '');
-      const game = allGames.find((g) => g.id === id);
-      if (!game) return;
       if (!confirm(`ຕ້ອງການລົບເກມ "${name}" ອອກຈາກລາຍຊື່ເວັບແທ້ບໍ່?`)) return;
-
       try {
         await deleteDoc(doc(db, 'games', id));
         showToast(`ລົບ "${name}" ອອກແລ້ວ`);
-      } catch (err) {
-        console.error(err);
+      } catch (_) {
         showToast('ເກີດຂໍ້ຜິດພາດໃນການລົບເກມ', true);
       }
     };
 
-    /* ---------------- Render Games ---------------- */
     function renderGames() {
       const isAdmin = Boolean(currentUser);
       const t = I18N[currentLang] || I18N.lo;
@@ -1780,9 +1820,7 @@
       empty.classList.add('hidden');
       grid.innerHTML = filtered.map((game, index) => {
         const uploadedDate = formatDate(game.createdAt);
-        const freshBadge = isNewGame(game.createdAt)
-          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/35">ໃໝ່</span>`
-          : '';
+        const freshBadge = isNewGame(game.createdAt) ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/35">ໃໝ່</span>` : '';
         const staggerDelay = Math.min(index % 6, 5) * 70;
         const rCount = Number(game.ratingCount) || 0;
         const rAvg = Number(game.ratingAvg) || 0;
@@ -1793,22 +1831,13 @@
         <article style="--reveal-delay: ${staggerDelay}ms;" class="scroll-reveal glass rounded-3xl overflow-hidden flex flex-col justify-between border border-slate-800 hover:border-indigo-500/50 shadow-lg">
           <div>
             <div class="h-40 bg-gradient-to-br from-indigo-900/60 via-slate-900 to-purple-900/60 flex items-center justify-center relative overflow-hidden">
-              ${
-                safeCover
-                  ? `<img src="${escapeHTML(safeCover)}" alt="${escapeHTML(game.name)}" class="w-full h-full object-cover" />`
-                  : `<span class="text-5xl">🕹️</span>`
-              }
+              ${safeCover ? `<img src="${escapeHTML(safeCover)}" alt="${escapeHTML(game.name)}" class="w-full h-full object-cover" />` : `<span class="text-5xl">🕹️</span>`}
               <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-black/65 text-indigo-300 border border-white/10">
-                  ${escapeHTML(game.category)}
-                </span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-black/65 text-indigo-300 border border-white/10">${escapeHTML(game.category)}</span>
                 ${freshBadge}
               </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-black/65 text-emerald-300 border border-white/10">
-                v${escapeHTML(game.version)}
-              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-black/65 text-emerald-300 border border-white/10">v${escapeHTML(game.version)}</span>
             </div>
-
             <div class="p-5">
               <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1.5">
                 <span>📅 ອັບ: ${escapeHTML(uploadedDate)}</span>
@@ -1816,62 +1845,28 @@
               </div>
               <h3 class="text-lg font-bold text-white truncate mb-1">${escapeHTML(game.name)}</h3>
               <p class="text-xs text-slate-400 line-clamp-2 mb-4">${escapeHTML(game.desc)}</p>
-
               <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-800">
                 <span>📦 ${formatSize(game.fileSize)}</span>
                 <span>⬇️ ${game.downloads || 0} ຄັ້ງ</span>
               </div>
             </div>
           </div>
-
           <div class="px-5 pb-5 flex flex-col gap-2">
-            <button type="button" onclick="openDetailModal('${game.id}')"
-              class="w-full py-2 px-4 rounded-xl bg-slate-800/90 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs sm:text-sm font-semibold text-indigo-200 transition cursor-pointer">
-              ${t.detailBtn}
-            </button>
-
+            <button type="button" onclick="openDetailModal('${game.id}')" class="w-full py-2 px-4 rounded-xl bg-slate-800/90 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs sm:text-sm font-semibold text-indigo-200 transition cursor-pointer">${t.detailBtn}</button>
             <div class="flex items-center gap-2">
-              <button onclick="downloadGame('${game.id}')"
-                class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition cursor-pointer">
-                ${t.downloadApk}
-              </button>
-              <button type="button" onclick="copyGameLink('${game.id}')" title="ກັອບປີ້ລິ້ງ"
-                class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">
-                📋
-              </button>
-              <button type="button" onclick="nativeShareGame('${game.id}')" title="ແຊເກມ"
-                class="py-2.5 px-3 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/45 border border-indigo-400/35 text-indigo-200 text-xs font-semibold transition cursor-pointer">
-                📤
-              </button>
-              ${
-                isAdmin
-                  ? `<button onclick="deleteGame('${game.id}', '${encodeURIComponent(game.name || '')}')" title="ລົບເກມ"
-                      class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white text-xs transition cursor-pointer">
-                      🗑️
-                    </button>`
-                  : ''
-              }
+              <button onclick="downloadGame('${game.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition cursor-pointer">${t.downloadApk}</button>
+              <button type="button" onclick="copyGameLink('${game.id}')" title="ກັອບປີ້ລິ້ງ" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">📋</button>
+              <button type="button" onclick="nativeShareGame('${game.id}')" title="ແຊເກມ" class="py-2.5 px-3 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/45 border border-indigo-400/35 text-indigo-200 text-xs font-semibold transition cursor-pointer">📤</button>
+              ${isAdmin ? `<button onclick="deleteGame('${game.id}', '${encodeURIComponent(game.name || '')}')" title="ລົບເກມ" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white text-xs transition cursor-pointer">🗑️</button>` : ''}
             </div>
-
             <div class="grid grid-cols-3 gap-1.5 pt-0.5">
-              <button type="button" onclick="shareToSocial('facebook', '${game.id}')"
-                class="py-1.5 px-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/25 text-[11px] font-semibold text-blue-200 transition cursor-pointer">
-                Facebook
-              </button>
-              <button type="button" onclick="shareToSocial('whatsapp', '${game.id}')"
-                class="py-1.5 px-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-400/25 text-[11px] font-semibold text-emerald-200 transition cursor-pointer">
-                WhatsApp
-              </button>
-              <button type="button" onclick="shareToSocial('telegram', '${game.id}')"
-                class="py-1.5 px-2 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 border border-sky-400/25 text-[11px] font-semibold text-sky-200 transition cursor-pointer">
-                Telegram
-              </button>
+              <button type="button" onclick="shareToSocial('facebook', '${game.id}')" class="py-1.5 px-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/25 text-[11px] font-semibold text-blue-200 transition cursor-pointer">Facebook</button>
+              <button type="button" onclick="shareToSocial('whatsapp', '${game.id}')" class="py-1.5 px-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-400/25 text-[11px] font-semibold text-emerald-200 transition cursor-pointer">WhatsApp</button>
+              <button type="button" onclick="shareToSocial('telegram', '${game.id}')" class="py-1.5 px-2 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 border border-sky-400/25 text-[11px] font-semibold text-sky-200 transition cursor-pointer">Telegram</button>
             </div>
           </div>
-        </article>
-      `;
+        </article>`;
       }).join('');
-
       observeScrollReveals();
     }
 
@@ -1895,41 +1890,35 @@
 
     getOrCreateDeviceKey();
     initWorkerTokenInput();
-    window.loadWorkerItems();
-
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      updateAdminUI();
-      renderGames();
-    });
-
-    onSnapshot(collection(db, 'games'), (snapshot) => {
-      allGames = snapshot.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => toTimestamp(b.createdAt) - toTimestamp(a.createdAt));
-      renderGames();
-
-      if (!initialGameOpened) {
-        const params = new URLSearchParams(window.location.search);
-        const targetId = params.get('game');
-        if (targetId && allGames.some((g) => g.id === targetId)) {
-          initialGameOpened = true;
-          openDetailModal(targetId);
-        }
-      }
-    }, (err) => {
-      console.error('Firestore listener error:', err);
-    });
-
-    const SHOW_WORKER_BOX = false;
 
     function toggleWorkerPanel(show) {
       const panel = document.getElementById('workerApiSection');
       if (!panel) return;
       panel.classList.toggle('worker-box-hidden', !show);
+      if (show && !workerLoadedOnce) window.loadWorkerItems();
     }
 
     toggleWorkerPanel(SHOW_WORKER_BOX);
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      updateAdminUI();
+      renderGames();
+      if (user && SHOW_WORKER_BOX && !workerLoadedOnce) window.loadWorkerItems();
+    });
+
+    onSnapshot(collection(db, 'games'), (snapshot) => {
+      allGames = snapshot.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => toTimestamp(b.createdAt) - toTimestamp(a.createdAt));
+      renderGames();
+
+      if (!initialGameOpened) {
+        const targetId = new URLSearchParams(window.location.search).get('game');
+        if (targetId && allGames.some((g) => g.id === targetId)) {
+          initialGameOpened = true;
+          openDetailModal(targetId);
+        }
+      }
+    }, (err) => console.error('Firestore listener error:', err));
 
     const INFO_PAGES = {
       about: { title: 'ℹ️ ກ່ຽວກັບເຮົາ — ວົງ ສະໂຕລ', body: '' },
@@ -1943,157 +1932,64 @@
       document.getElementById('infoModalTitle').innerHTML = data.title;
       document.getElementById('infoModalBody').innerHTML = data.body;
       const modal = document.getElementById('infoModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     };
 
     window.closeInfoModal = () => {
       const modal = document.getElementById('infoModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     };
 
     const LANG_STORAGE_KEY = 'vongstore_lang_v1';
     const I18N = {
       lo: {
-        brandName: 'ວົງ ສະໂຕລ',
-        subtitle: 'ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ',
-        guest: 'ຜູ້ເຂົ້າຊົມ',
-        uploadApk: '+ ອັບໂຫລດ APK',
-        logout: 'ອອກຈາກລະບົບ',
-        searchPlaceholder: 'ຄົ້ນຫາຊື່ເກມ, ເວີຊັນ ຫຼື ລາຍລະອຽດ (ລາວ / ໄທ / ຫວຽດນາມ / EN)...',
-        catAll: 'ທັງໝົດ',
-        catAction: 'ແອັກຊັນ',
-        catRacing: 'ແຂ່ງລົດ',
-        catStrategy: 'ວາງແຜນ',
-        catOther: 'ອື່ນໆ',
-        emptyTitle: 'ຍັງບໍ່ມີເກມໃນລະບົບ',
-        emptyHintGuest: 'ລໍຖ້າ Admin ອັບໂຫລດໄຟລ໌ເກມ APK',
-        emptyHintAdmin: 'ກົດປຸ່ມ "ອັບໂຫລດ APK" ເພື່ອເພີ່ມໄຟລ໌ເກມຂຶ້ນ DATA',
-        emptyUpload: 'ອັບໂຫລດເກມດຽວນີ້',
-        detailBtn: '📖 ອ່ານລາຍລະອຽດ & ຄອມເມັນ',
-        downloadApk: '⬇️ ດາວໂຫລດ APK',
-        aboutBtn: 'ℹ️ ກ່ຽວກັບເຮົາ',
-        servicesBtn: '🛠️ ການບໍລິການ',
-        privacyBtn: '🔒 ຄວາມເປັນສ່ວນຕົວ',
-        footerTagline: 'ແພລດຟອມດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ ແລະ ແບ່ງປັນຣີວິວ',
-        copyright: '© 2026 ວົງ ສະໂຕລ — ສະຫງວນລິຂະສິດ',
-        gameUnit: 'ເກມ',
-        aboutTitle: 'ℹ️ ກ່ຽວກັບເຮົາ — ວົງ ສະໂຕລ',
-        aboutBody: `
-          <p><strong>ວົງ ສະໂຕລ</strong> ເປັນເວັບໄຊແບ່ງປັນໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ Android (.apk) ທີ່ອອກແບບມາໃຫ້ໃຊ້ງານງ່າຍ, ໄວ ແລະ ຮອງຮັບການຄົ້ນຫາຫຼາຍພາສາ.</p>
-          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-300 space-y-1">
-            <div><strong>ຜູ້ດູແລ:</strong> SAISATHONE VONGVILAY</div>
-            <div><strong>ຊ່ອງທາງຕິດຕໍ່:</strong> Facebook — Vongvilay SSTH</div>
-          </div>
-        `,
-        servicesTitle: '🛠️ ການບໍລິການຂອງ ວົງ ສະໂຕລ',
-        servicesBody: `
-          <ul class="list-disc list-inside space-y-2 text-slate-200">
-            <li><strong>ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ APK:</strong> ແຍກໝວດໝູ່ ແອັກຊັນ, ແຂ່ງລົດ, ວາງແຜນ ແລະ ອື່ນໆ.</li>
-            <li><strong>ລາຍລະອຽດ ແລະ ການແຊ:</strong> ກັອບປີ້ລິ້ງ ແລະ ແຊໄປຍັງ Facebook, WhatsApp ຫຼື Telegram.</li>
-            <li><strong>ຣີວິວຈາກອຸປະກອນຈິງ:</strong> ປົດລັອກໃຫ້ດາວ ແລະ ຄອມເມັນສຳລັບເຄື່ອງທີ່ດາວໂຫລດແລ້ວ (ລັອກກະແຈຫຼັງໃຫ້ດາວ 1 ຄັ້ງ).</li>
-            <li><strong>ລະບົບຈັດການ Admin:</strong> ອັບໂຫລດໄຟລ໌ ແລະ ຊິ້ງຂໍ້ມູນຜ່ານ DATA.</li>
-          </ul>
-        `,
-        privacyTitle: '🔒 ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ',
-        privacyBody: `
-          <p><strong>1. localStorage:</strong> ບັນທຶກລາຍການເກມທີ່ດາວໂຫລດແລ້ວ, ກະແຈລັອກເຄື່ອງຫຼັງໃຫ້ດາວ 1 ຄັ້ງ, ພາສາທີ່ເລືອກ ແລະ ຊື່ຮຸ່ນມືຖືໃນເຄື່ອງຂອງທ່ານ.</p>
-          <p><strong>2. ຄອມເມັນ ແລະ ຄະແນນ:</strong> ສະແດງສາທາລະນະໃນ DATA; ຫຼີກລ່ຽງການໃສ່ຂໍ້ມູນສ່ວນຕົວ.</p>
-        `
+        brandName: 'ວົງ ສະໂຕລ', subtitle: 'ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ', guest: 'ຜູ້ເຂົ້າຊົມ',
+        uploadApk: '+ ອັບໂຫລດ APK', logout: 'ອອກຈາກລະບົບ', searchPlaceholder: 'ຄົ້ນຫາຊື່ເກມ, ເວີຊັນ ຫຼື ລາຍລະອຽດ (ລາວ / ໄທ / ຫວຽດນາມ / EN)...',
+        catAll: 'ທັງໝົດ', catAction: 'ແອັກຊັນ', catRacing: 'ແຂ່ງລົດ', catStrategy: 'ວາງແຜນ', catOther: 'ອື່ນໆ',
+        emptyTitle: 'ຍັງບໍ່ມີເກມໃນລະບົບ', emptyHintGuest: 'ລໍຖ້າ Admin ອັບໂຫລດໄຟລ໌ເກມ APK', emptyHintAdmin: 'ກົດປຸ່ມ "ອັບໂຫລດ APK" ເພື່ອເພີ່ມໄຟລ໌ເກມຂຶ້ນ DATA',
+        emptyUpload: 'ອັບໂຫລດເກມດຽວນີ້', detailBtn: '📖 ອ່ານລາຍລະອຽດ & ຄອມເມັນ', downloadApk: '⬇️ ດາວໂຫລດ APK',
+        aboutBtn: 'ℹ️ ກ່ຽວກັບເຮົາ', servicesBtn: '🛠️ ການບໍລິການ', privacyBtn: '🔒 ຄວາມເປັນສ່ວນຕົວ',
+        footerTagline: 'ແພລດຟອມດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ ແລະ ແບ່ງປັນຣີວິວ', copyright: '© 2026 ວົງ ສະໂຕລ — ສະຫງວນລິຂະສິດ',
+        gameUnit: 'ເກມ', aboutTitle: 'ℹ️ ກ່ຽວກັບເຮົາ — ວົງ ສະໂຕລ',
+        aboutBody: `<p><strong>ວົງ ສະໂຕລ</strong> ເປັນເວັບໄຊແບ່ງປັນໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ Android (.apk).</p>`,
+        servicesTitle: '🛠️ ການບໍລິການຂອງ ວົງ ສະໂຕລ', servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ APK</li></ul>`,
+        privacyTitle: '🔒 ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ', privacyBody: `<p>ບັນທຶກປະຫວັດການດາວໂຫລດ ແລະ ກະແຈລັອກເຄື່ອງໃນ localStorage.</p>`
       },
       th: {
-        brandName: 'วง สโตร์',
-        subtitle: 'ดาวน์โหลดไฟล์เกม',
-        guest: 'ผู้เยี่ยมชม',
-        uploadApk: '+ อัปโหลด APK',
-        logout: 'ออกจากระบบ',
+        brandName: 'วง สโตร์', subtitle: 'ดาวน์โหลดไฟล์เกม', guest: 'ผู้เยี่ยมชม', uploadApk: '+ อัปโหลด APK', logout: 'ออกจากระบบ',
         searchPlaceholder: 'ค้นหาชื่อเกม เวอร์ชัน หรือรายละเอียด (ลาว / ไทย / เวียดนาม / EN)...',
-        catAll: 'ทั้งหมด',
-        catAction: 'แอ็กชัน',
-        catRacing: 'แข่งรถ',
-        catStrategy: 'วางแผน',
-        catOther: 'อื่นๆ',
-        emptyTitle: 'ยังไม่มีเกมในระบบ',
-        emptyHintGuest: 'รอแอดมินอัปโหลดไฟล์เกม APK',
-        emptyHintAdmin: 'กดปุ่ม "อัปโหลด APK" เพื่อเพิ่มไฟล์เกมขึ้น DATA',
-        emptyUpload: 'อัปโหลดเกมเลย',
-        detailBtn: '📖 อ่านรายละเอียด & รีวิว',
-        downloadApk: '⬇️ ดาวน์โหลด APK',
-        aboutBtn: 'ℹ️ เกี่ยวกับเรา',
-        servicesBtn: '🛠️ บริการของเรา',
-        privacyBtn: '🔒 ความเป็นส่วนตัว',
-        footerTagline: 'แพลตฟอร์มดาวน์โหลดไฟล์เกมและแบ่งปันรีวิว',
-        copyright: '© 2026 วง สโตร์ — สงวนลิขสิทธิ์',
-        gameUnit: 'เกม',
-        aboutTitle: 'ℹ️ เกี่ยวกับเรา — วง สโตร์',
-        aboutBody: `<p><strong>วง สโตร์</strong> เป็นเว็บแบ่งปันไฟล์เกม Android (.apk) ที่ใช้งานง่าย</p>`,
-        servicesTitle: '🛠️ บริการของ วง สโตร์',
-        servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>ดาวน์โหลดไฟล์เกม APK</li></ul>`,
-        privacyTitle: '🔒 นโยบายความเป็นส่วนตัว',
-        privacyBody: `<p>เก็บประวัติการดาวน์โหลดและคีย์ล็อกเครื่องใน localStorage</p>`
+        catAll: 'ทั้งหมด', catAction: 'แอ็กชัน', catRacing: 'แข่งรถ', catStrategy: 'วางแผน', catOther: 'อื่นๆ',
+        emptyTitle: 'ยังไม่มีเกมในระบบ', emptyHintGuest: 'รอแอดมินอัปโหลดไฟล์เกม APK', emptyHintAdmin: 'กดปุ่ม "อัปโหลด APK" เพื่อเพิ่มไฟล์เกมขึ้น DATA',
+        emptyUpload: 'อัปโหลดเกมเลย', detailBtn: '📖 อ่านรายละเอียด & รีวิว', downloadApk: '⬇️ ดาวน์โหลด APK',
+        aboutBtn: 'ℹ️ เกี่ยวกับเรา', servicesBtn: '🛠️ บริการของเรา', privacyBtn: '🔒 ความเป็นส่วนตัว',
+        footerTagline: 'แพลตฟอร์มดาวน์โหลดไฟล์เกมและแบ่งปันรีวิว', copyright: '© 2026 วง สโตร์ — สงวนลิขสิทธิ์', gameUnit: 'เกม',
+        aboutTitle: 'ℹ️ เกี่ยวกับเรา — วง สโตร์', aboutBody: `<p><strong>วง สโตร์</strong> เป็นเว็บแบ่งปันไฟล์เกม Android (.apk)</p>`,
+        servicesTitle: '🛠️ บริการของ วง สโตร์', servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>ดาวน์โหลดไฟล์เกม APK</li></ul>`,
+        privacyTitle: '🔒 นโยบายความเป็นส่วนตัว', privacyBody: `<p>เก็บประวัติการดาวน์โหลดและคีย์ล็อกเครื่องใน localStorage</p>`
       },
       en: {
-        brandName: 'Vong Store',
-        subtitle: 'Game APK Downloads',
-        guest: 'Guest',
-        uploadApk: '+ Upload APK',
-        logout: 'Sign Out',
+        brandName: 'Vong Store', subtitle: 'Game APK Downloads', guest: 'Guest', uploadApk: '+ Upload APK', logout: 'Sign Out',
         searchPlaceholder: 'Search game name, version, or description...',
-        catAll: 'All',
-        catAction: 'Action',
-        catRacing: 'Racing',
-        catStrategy: 'Strategy',
-        catOther: 'Other',
-        emptyTitle: 'No games available yet',
-        emptyHintGuest: 'Waiting for an Admin to upload APK files',
-        emptyHintAdmin: 'Click "Upload APK" to add a game to DATA',
-        emptyUpload: 'Upload Now',
-        detailBtn: '📖 Details & Reviews',
-        downloadApk: '⬇️ Download APK',
-        aboutBtn: 'ℹ️ About Us',
-        servicesBtn: '🛠️ Services',
-        privacyBtn: '🔒 Privacy',
-        footerTagline: 'Game APK download hub & community reviews',
-        copyright: '© 2026 Vong Store — All rights reserved',
-        gameUnit: 'games',
-        aboutTitle: 'ℹ️ About Us — Vong Store',
-        aboutBody: `<p><strong>Vong Store</strong> is an Android (.apk) game distribution portal.</p>`,
-        servicesTitle: '🛠️ Vong Store Services',
-        servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>Categorized APK downloads</li></ul>`,
-        privacyTitle: '🔒 Privacy Policy',
-        privacyBody: `<p>Stores download history and 1-time rating device locks in localStorage.</p>`
+        catAll: 'All', catAction: 'Action', catRacing: 'Racing', catStrategy: 'Strategy', catOther: 'Other',
+        emptyTitle: 'No games available yet', emptyHintGuest: 'Waiting for an Admin to upload APK files', emptyHintAdmin: 'Click "Upload APK" to add a game to DATA',
+        emptyUpload: 'Upload Now', detailBtn: '📖 Details & Reviews', downloadApk: '⬇️ Download APK',
+        aboutBtn: 'ℹ️ About Us', servicesBtn: '🛠️ Services', privacyBtn: '🔒 Privacy',
+        footerTagline: 'Game APK download hub & community reviews', copyright: '© 2026 Vong Store — All rights reserved', gameUnit: 'games',
+        aboutTitle: 'ℹ️ About Us — Vong Store', aboutBody: `<p><strong>Vong Store</strong> is an Android (.apk) game distribution portal.</p>`,
+        servicesTitle: '🛠️ Vong Store Services', servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>Categorized APK downloads</li></ul>`,
+        privacyTitle: '🔒 Privacy Policy', privacyBody: `<p>Stores download history and 1-time rating device locks in localStorage.</p>`
       },
       vi: {
-        brandName: 'Vong Store',
-        subtitle: 'Tải file game APK',
-        guest: 'Khách',
-        uploadApk: '+ Tải lên APK',
-        logout: 'Đăng xuất',
+        brandName: 'Vong Store', subtitle: 'Tải file game APK', guest: 'Khách', uploadApk: '+ Tải lên APK', logout: 'Đăng xuất',
         searchPlaceholder: 'Tìm tên game, phiên bản hoặc mô tả...',
-        catAll: 'Tất cả',
-        catAction: 'Hành động',
-        catRacing: 'Đua xe',
-        catStrategy: 'Chiến thuật',
-        catOther: 'Khác',
-        emptyTitle: 'Chưa có game nào',
-        emptyHintGuest: 'Chờ Admin tải lên file game APK',
-        emptyHintAdmin: 'Nhấn "Tải lên APK" để thêm game lên DATA',
-        emptyUpload: 'Tải game ngay',
-        detailBtn: '📖 Chi tiết & Đánh giá',
-        downloadApk: '⬇️ Tải APK',
-        aboutBtn: 'ℹ️ Về chúng tôi',
-        servicesBtn: '🛠️ Dịch vụ',
-        privacyBtn: '🔒 Quyền riêng tư',
-        footerTagline: 'Nền tảng tải file game APK và chia sẻ đánh giá',
-        copyright: '© 2026 Vong Store — Bảo lưu mọi quyền',
-        gameUnit: 'game',
-        aboutTitle: 'ℹ️ Về chúng tôi — Vong Store',
-        aboutBody: `<p><strong>Vong Store</strong> là nền tảng chia sẻ file game Android (.apk).</p>`,
-        servicesTitle: '🛠️ Dịch vụ của Vong Store',
-        servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>Tải file game APK theo danh mục</li></ul>`,
-        privacyTitle: '🔒 Chính sách quyền riêng tư',
-        privacyBody: `<p>Lưu lịch sử tải và khóa đánh giá 1 lần trên thiết bị trong localStorage.</p>`
+        catAll: 'Tất cả', catAction: 'Hành động', catRacing: 'Đua xe', catStrategy: 'Chiến thuật', catOther: 'Khác',
+        emptyTitle: 'Chưa có game nào', emptyHintGuest: 'Chờ Admin tải lên file game APK', emptyHintAdmin: 'Nhấn "Tải lên APK" để thêm game lên DATA',
+        emptyUpload: 'Tải game ngay', detailBtn: '📖 Chi tiết & Đánh giá', downloadApk: '⬇️ Tải APK',
+        aboutBtn: 'ℹ️ Về chúng tôi', servicesBtn: '🛠️ Dịch vụ', privacyBtn: '🔒 Quyền riêng tư',
+        footerTagline: 'Nền tảng tải file game APK và chia sẻ đánh giá', copyright: '© 2026 Vong Store — Bảo lưu mọi quyền', gameUnit: 'game',
+        aboutTitle: 'ℹ️ Về chúng tôi — Vong Store', aboutBody: `<p><strong>Vong Store</strong> là nền tảng chia sẻ file game Android (.apk).</p>`,
+        servicesTitle: '🛠️ Dịch vụ của Vong Store', servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>Tải file game APK theo danh mục</li></ul>`,
+        privacyTitle: '🔒 Chính sách quyền riêng tư', privacyBody: `<p>Lưu lịch sử tải và khóa đánh giá 1 lần trên thiết bị trong localStorage.</p>`
       }
     };
 
@@ -2109,47 +2005,29 @@
       document.documentElement.lang = currentLang;
       document.title = t.brandName;
 
-      const brandTitle = document.getElementById('brandTitle');
-      const brandSubtitle = document.getElementById('brandSubtitle');
+      const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+      setText('#brandTitle', t.brandName);
+      setText('#brandSubtitle', t.subtitle);
       const searchInput = document.getElementById('searchInput');
-      const uploadBtn = document.getElementById('uploadBtn');
-      const logoutBtn = document.getElementById('logoutBtn');
-      const emptyTitle = document.querySelector('#emptyState h2');
-      const emptyUploadBtn = document.getElementById('emptyUploadBtn');
-      const footerBrand = document.querySelector('footer .text-base.font-bold');
-      const footerTagline = document.querySelector('footer .text-base.font-bold + div');
-      const copyrightSpan = document.querySelector('footer .text-\\[11px\\] > span');
-      const detailDownloadBtn = document.getElementById('detailDownloadBtn');
-
-      if (brandTitle) brandTitle.textContent = t.brandName;
-      if (brandSubtitle) brandSubtitle.textContent = t.subtitle;
       if (searchInput) searchInput.placeholder = t.searchPlaceholder;
-      if (uploadBtn) uploadBtn.textContent = t.uploadApk;
-      if (logoutBtn) logoutBtn.textContent = t.logout;
-      if (emptyTitle) emptyTitle.textContent = t.emptyTitle;
-      if (emptyUploadBtn) emptyUploadBtn.textContent = t.emptyUpload;
-      if (footerBrand) footerBrand.textContent = t.brandName;
-      if (footerTagline) footerTagline.textContent = t.footerTagline;
-      if (copyrightSpan) copyrightSpan.textContent = t.copyright;
-      if (detailDownloadBtn) detailDownloadBtn.textContent = t.downloadApk;
+      setText('#uploadBtn', t.uploadApk);
+      setText('#logoutBtn', t.logout);
+      setText('#emptyState h2', t.emptyTitle);
+      setText('#emptyUploadBtn', t.emptyUpload);
+      setText('footer .text-base.font-bold', t.brandName);
+      setText('footer .text-base.font-bold + div', t.footerTagline);
+      setText('footer .text-\\[11px\\] > span', t.copyright);
+      setText('#detailDownloadBtn', t.downloadApk);
 
       const catLabels = [t.catAll, t.catAction, t.catRacing, t.catStrategy, t.catOther];
-      document.querySelectorAll('#categoryTabs .cat-btn').forEach((btn, idx) => {
-        if (catLabels[idx]) btn.textContent = catLabels[idx];
-      });
+      document.querySelectorAll('#categoryTabs .cat-btn').forEach((btn, idx) => { if (catLabels[idx]) btn.textContent = catLabels[idx]; });
 
-      const footerButtons = document.querySelectorAll('footer button[onclick^="toggleFooterSection"]');
       const footerBtnLabels = [t.aboutBtn, t.servicesBtn, t.privacyBtn];
-      footerButtons.forEach((btn, idx) => {
-        if (footerBtnLabels[idx]) btn.textContent = footerBtnLabels[idx];
-      });
+      document.querySelectorAll('footer button[onclick^="toggleFooterSection"]').forEach((btn, idx) => { if (footerBtnLabels[idx]) btn.textContent = footerBtnLabels[idx]; });
 
-      const aboutH2 = document.querySelector('#aboutSection h2');
-      const servicesH2 = document.querySelector('#servicesSection h2');
-      const privacyH2 = document.querySelector('#privacySection h2');
-      if (aboutH2) aboutH2.textContent = t.aboutBtn;
-      if (servicesH2) servicesH2.textContent = t.servicesBtn;
-      if (privacyH2) privacyH2.textContent = t.privacyBtn;
+      setText('#aboutSection h2', t.aboutBtn);
+      setText('#servicesSection h2', t.servicesBtn);
+      setText('#privacySection h2', t.privacyBtn);
 
       INFO_PAGES.about = { title: t.aboutTitle, body: t.aboutBody };
       INFO_PAGES.services = { title: t.servicesTitle, body: t.servicesBody };
