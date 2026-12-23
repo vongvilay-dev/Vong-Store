@@ -234,6 +234,7 @@
     .border-amber-400\/30 { border-color: rgba(251, 191, 36, 0.3); }
     .border-amber-400\/35 { border-color: rgba(251, 191, 36, 0.35); }
     .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
+    .border-red-400\/30 { border-color: rgba(248, 113, 113, 0.3); }
     .border-blue-400\/25 { border-color: rgba(96, 165, 250, 0.25); }
     .border-blue-400\/35 { border-color: rgba(96, 165, 250, 0.35); }
     .border-sky-400\/25 { border-color: rgba(56, 189, 248, 0.25); }
@@ -283,6 +284,9 @@
 
     .bg-gradient-to-r { background-image: linear-gradient(to right, var(--grad-from), var(--grad-to)); }
     .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--grad-from), var(--grad-via, var(--grad-to)), var(--grad-to)); }
+    .from-rose-600 { --grad-from: #e11d48; }
+    .via-red-600 { --grad-via: #dc2626; }
+    .to-rose-800 { --grad-to: #9f1239; }
     .from-indigo-500 { --grad-from: #6366f1; }
     .from-indigo-600 { --grad-from: #4f46e5; }
     .from-indigo-900\/60 { --grad-from: rgba(49, 46, 129, 0.6); }
@@ -322,6 +326,7 @@
     .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35); }
     .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4); }
     .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55); }
+    .shadow-red-600\/35 { box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.35); }
     .shadow-indigo-500\/25 { box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.25); }
     .shadow-indigo-500\/30 { box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3); }
     .shadow-indigo-600\/30 { box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3); }
@@ -394,15 +399,20 @@
   <!-- Header -->
   <header class="glass sticky top-0 z-30 border-b border-slate-800">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-2xl shadow-lg shadow-indigo-500/30">
-          🎮
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-rose-600 via-red-600 to-rose-800 flex items-center justify-center shadow-lg shadow-red-600/35 border border-red-400/30">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="rgba(255,255,255,0.18)" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="#ef4444" stroke="#fecaca" />
+            <line x1="9" y1="7" x2="17" y2="7" />
+            <line x1="9" y1="11" x2="15" y2="11" />
+          </svg>
         </div>
-        <div>
-          <h1 id="brandTitle" class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300 bg-clip-text text-transparent">
+        <div class="min-w-0">
+          <h1 id="brandTitle" class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300 bg-clip-text text-transparent truncate">
             ວົງ ສະໂຕລ
           </h1>
-          <p id="brandSubtitle" class="text-xs text-slate-400">ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ</p>
+          <p id="brandSubtitle" class="text-xs text-slate-400 truncate">ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ</p>
         </div>
       </div>
 
@@ -823,12 +833,8 @@
             <h2 class="text-sm font-bold text-indigo-300 flex items-center gap-1.5">ℹ️ ກ່ຽວກັບເຮົາ</h2>
             <button type="button" onclick="toggleFooterSection('about', false)" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">ປິດ</button>
           </div>
-          <p class="text-slate-300 leading-relaxed">
-            ວົງ ສະໂຕລ ແມ່ນພື້ນທີ່ລວບລວມໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ Android (.apk) ເພື່ອໃຫ້ຜູ້ຫຼິ້ນເຂົ້າເຖິງເວີຊັນ, ລາຍລະອຽດ ແລະ ຄວາມຄິດເຫັນຈາກຜູ້ໃຊ້ງານຕົວຈິງໄດ້ສະດວກ.
-          </p>
-          <p class="text-slate-400 leading-relaxed">
-            ພັດທະນາ ແລະ ດູແລໂດຍ <span class="text-slate-200 font-semibold">SAISATHONE VONGVILAY</span> (Facebook: Vongvilay SSTH).
-          </p>
+          <p class="text-slate-300 leading-relaxed"></p>
+          <p class="text-slate-400 leading-relaxed"></p>
         </section>
 
         <section id="servicesSection" class="hidden bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
@@ -836,12 +842,7 @@
             <h2 class="text-sm font-bold text-emerald-300 flex items-center gap-1.5">🛠️ ການບໍລິການ</h2>
             <button type="button" onclick="toggleFooterSection('services', false)" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">ປິດ</button>
           </div>
-          <ul class="text-slate-300 space-y-1.5 leading-relaxed list-disc list-inside">
-            <li>ແຈກ ແລະ ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ APK ແຍກຕາມໝວດໝູ່</li>
-            <li>ຄົ້ນຫາ, ກັອບປີ້ລິ້ງ ແລະ ແຊເກມຜ່ານໂຊຊຽວ</li>
-            <li>ລະບົບໃຫ້ດາວ ແລະ ຄອມເມັນສຳລັບອຸປະກອນທີ່ດາວໂຫລດແລ້ວ</li>
-            <li>ຈັດການເວີຊັນ ແລະ ໄຟລ໌ຜ່ານ DATA</li>
-          </ul>
+          <ul class="text-slate-300 space-y-1.5 leading-relaxed list-disc list-inside"></ul>
         </section>
 
         <section id="privacySection" class="hidden bg-slate-900/65 border border-slate-800/90 rounded-2xl p-4 space-y-2">
@@ -849,12 +850,8 @@
             <h2 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">🔒 ຄວາມເປັນສ່ວນຕົວ</h2>
             <button type="button" onclick="toggleFooterSection('privacy', false)" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">ປິດ</button>
           </div>
-          <p class="text-slate-300 leading-relaxed">
-            ເວັບໄຊບໍ່ບັງຄັບໃຫ້ຜູ້ເຂົ້າຊົມທົ່ວໄປສ້າງບັນຊີ. ຂໍ້ມູນປະຫວັດການດາວໂຫລດໃນເຄື່ອງ, ກະແຈລັອກເຄື່ອງຫຼັງໃຫ້ດາວ 1 ຄັ້ງ ແລະ ຊື່ຮຸ່ນມືຖືຖືກເກັບໄວ້ໃນ <code class="text-indigo-300">localStorage</code> ຂອງບຣາວເຊີ.
-          </p>
-          <p class="text-slate-400 leading-relaxed">
-            ຄອມເມັນ ແລະ ຄະແນນດາວຈະສະແດງສາທາລະນະໃນໜ້າເກມ; ກະລຸນາຫຼີກລ່ຽງການໃສ່ຂໍ້ມູນສ່ວນຕົວທີ່ລະອຽດອ່ອນ.
-          </p>
+          <p class="text-slate-300 leading-relaxed"></p>
+          <p class="text-slate-400 leading-relaxed"></p>
         </section>
       </div>
 
@@ -911,6 +908,7 @@
       increment,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { I18N } from "./i18n.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDQDZlDtcyYbqSwQMBfGC2UiNYBDgtD4bY",
@@ -1075,20 +1073,19 @@
     }
 
     function escapeHTML(str = '') {
-  return String(str).replace(/[&<>"']/g, (m) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[m]));
-}
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
 
-const ICONS = {
-  detail: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
-  download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
-  copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-  share: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
-  trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`,
-  box: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`
-};
-
+    const ICONS = {
+      detail: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+      download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+      copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      share: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
+      trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`,
+      box: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`
+    };
 
     function safeExternalUrl(rawUrl = '') {
       const trimmed = String(rawUrl || '').trim();
@@ -1856,12 +1853,12 @@ const ICONS = {
               <h3 class="text-lg font-bold text-white truncate mb-1">${escapeHTML(game.name)}</h3>
               <p class="text-xs text-slate-400 line-clamp-2 mb-4">${escapeHTML(game.desc)}</p>
               <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-800">
-                <span>📦 ${formatSize(game.fileSize)}</span>
-                <span>⬇️ ${game.downloads || 0} ຄັ້ງ</span>
+                <span>${ICONS.box}${formatSize(game.fileSize)}</span>
+                <span>${ICONS.download}${game.downloads || 0}</span>
               </div>
             </div>
           </div>
-        <div class="px-5 pb-5 flex flex-col gap-2">
+          <div class="px-5 pb-5 flex flex-col gap-2">
             <button type="button" onclick="openDetailModal('${game.id}')" class="w-full py-2 px-4 rounded-xl bg-slate-800/90 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs sm:text-sm font-semibold text-indigo-200 transition cursor-pointer">${ICONS.detail}${t.detailBtn.replace(/^[^\s]+\s*/, '')}</button>
             <div class="flex items-center gap-2">
               <button onclick="downloadGame('${game.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition cursor-pointer">${ICONS.download}${t.downloadApk.replace(/^[^\s]+\s*/, '')}</button>
@@ -1869,7 +1866,6 @@ const ICONS = {
               <button type="button" onclick="nativeShareGame('${game.id}')" title="ແຊເກມ" class="py-2.5 px-3 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/45 border border-indigo-400/35 text-indigo-200 text-xs font-semibold transition cursor-pointer">${ICONS.share}</button>
               ${isAdmin ? `<button onclick="deleteGame('${game.id}', '${encodeURIComponent(game.name || '')}')" title="ລົບເກມ" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white text-xs transition cursor-pointer">${ICONS.trash}</button>` : ''}
             </div>
-
             <div class="grid grid-cols-3 gap-1.5 pt-0.5">
               <button type="button" onclick="shareToSocial('facebook', '${game.id}')" class="py-1.5 px-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/25 text-[11px] font-semibold text-blue-200 transition cursor-pointer">Facebook</button>
               <button type="button" onclick="shareToSocial('whatsapp', '${game.id}')" class="py-1.5 px-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-400/25 text-[11px] font-semibold text-emerald-200 transition cursor-pointer">WhatsApp</button>
@@ -1932,9 +1928,9 @@ const ICONS = {
     }, (err) => console.error('Firestore listener error:', err));
 
     const INFO_PAGES = {
-      about: { title: 'ℹ️ ກ່ຽວກັບເຮົາ — ວົງ ສະໂຕລ', body: '' },
-      services: { title: '🛠️ ການບໍລິການຂອງ ວົງ ສະໂຕລ', body: '' },
-      privacy: { title: '🔒 ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ', body: '' }
+      about: { title: '', body: '' },
+      services: { title: '', body: '' },
+      privacy: { title: '', body: '' }
     };
 
     window.openInfoModal = (key) => {
@@ -1952,58 +1948,6 @@ const ICONS = {
     };
 
     const LANG_STORAGE_KEY = 'vongstore_lang_v1';
-    const I18N = {
-      lo: {
-        brandName: 'ວົງ ສະໂຕລ', subtitle: 'ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ', guest: 'ຜູ້ເຂົ້າຊົມ',
-        uploadApk: '+ ອັບໂຫລດ APK', logout: 'ອອກຈາກລະບົບ', searchPlaceholder: 'ຄົ້ນຫາຊື່ເກມ, ເວີຊັນ ຫຼື ລາຍລະອຽດ (ລາວ / ໄທ / ຫວຽດນາມ / EN)...',
-        catAll: 'ທັງໝົດ', catAction: 'ແອັກຊັນ', catRacing: 'ແຂ່ງລົດ', catStrategy: 'ວາງແຜນ', catOther: 'ອື່ນໆ',
-        emptyTitle: 'ຍັງບໍ່ມີເກມໃນລະບົບ', emptyHintGuest: 'ລໍຖ້າ Admin ອັບໂຫລດໄຟລ໌ເກມ APK', emptyHintAdmin: 'ກົດປຸ່ມ "ອັບໂຫລດ APK" ເພື່ອເພີ່ມໄຟລ໌ເກມຂຶ້ນ DATA',
-        emptyUpload: 'ອັບໂຫລດເກມດຽວນີ້', detailBtn: '📖 ອ່ານລາຍລະອຽດ & ຄອມເມັນ', downloadApk: '⬇️ ດາວໂຫລດ APK',
-        aboutBtn: 'ℹ️ ກ່ຽວກັບເຮົາ', servicesBtn: '🛠️ ການບໍລິການ', privacyBtn: '🔒 ຄວາມເປັນສ່ວນຕົວ',
-        footerTagline: 'ແພລດຟອມດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ ແລະ ແບ່ງປັນຣີວິວ', copyright: '© 2026 ວົງ ສະໂຕລ — ສະຫງວນລິຂະສິດ',
-        gameUnit: 'ເກມ', aboutTitle: 'ℹ️ ກ່ຽວກັບເຮົາ — ວົງ ສະໂຕລ',
-        aboutBody: `<p><strong>ວົງ ສະໂຕລ</strong> ເປັນເວັບໄຊແບ່ງປັນໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ Android (.apk).</p>`,
-        servicesTitle: '🛠️ ການບໍລິການຂອງ ວົງ ສະໂຕລ', servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>ດາວໂຫລດໄຟລ໌ເກມ ແລະ ແອັບພິເຄຊັ່ນຕ່າງໆ APK</li></ul>`,
-        privacyTitle: '🔒 ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ', privacyBody: `<p>ບັນທຶກປະຫວັດການດາວໂຫລດ ແລະ ກະແຈລັອກເຄື່ອງໃນ localStorage.</p>`
-      },
-      th: {
-        brandName: 'วง สโตร์', subtitle: 'ดาวน์โหลดไฟล์เกม', guest: 'ผู้เยี่ยมชม', uploadApk: '+ อัปโหลด APK', logout: 'ออกจากระบบ',
-        searchPlaceholder: 'ค้นหาชื่อเกม เวอร์ชัน หรือรายละเอียด (ลาว / ไทย / เวียดนาม / EN)...',
-        catAll: 'ทั้งหมด', catAction: 'แอ็กชัน', catRacing: 'แข่งรถ', catStrategy: 'วางแผน', catOther: 'อื่นๆ',
-        emptyTitle: 'ยังไม่มีเกมในระบบ', emptyHintGuest: 'รอแอดมินอัปโหลดไฟล์เกม APK', emptyHintAdmin: 'กดปุ่ม "อัปโหลด APK" เพื่อเพิ่มไฟล์เกมขึ้น DATA',
-        emptyUpload: 'อัปโหลดเกมเลย', detailBtn: '📖 อ่านรายละเอียด & รีวิว', downloadApk: '⬇️ ดาวน์โหลด APK',
-        aboutBtn: 'ℹ️ เกี่ยวกับเรา', servicesBtn: '🛠️ บริการของเรา', privacyBtn: '🔒 ความเป็นส่วนตัว',
-        footerTagline: 'แพลตฟอร์มดาวน์โหลดไฟล์เกมและแบ่งปันรีวิว', copyright: '© 2026 วง สโตร์ — สงวนลิขสิทธิ์', gameUnit: 'เกม',
-        aboutTitle: 'ℹ️ เกี่ยวกับเรา — วง สโตร์', aboutBody: `<p><strong>วง สโตร์</strong> เป็นเว็บแบ่งปันไฟล์เกม Android (.apk)</p>`,
-        servicesTitle: '🛠️ บริการของ วง สโตร์', servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>ดาวน์โหลดไฟล์เกม APK</li></ul>`,
-        privacyTitle: '🔒 นโยบายความเป็นส่วนตัว', privacyBody: `<p>เก็บประวัติการดาวน์โหลดและคีย์ล็อกเครื่องใน localStorage</p>`
-      },
-      en: {
-        brandName: 'Vong Store', subtitle: 'Game APK Downloads', guest: 'Guest', uploadApk: '+ Upload APK', logout: 'Sign Out',
-        searchPlaceholder: 'Search game name, version, or description...',
-        catAll: 'All', catAction: 'Action', catRacing: 'Racing', catStrategy: 'Strategy', catOther: 'Other',
-        emptyTitle: 'No games available yet', emptyHintGuest: 'Waiting for an Admin to upload APK files', emptyHintAdmin: 'Click "Upload APK" to add a game to DATA',
-        emptyUpload: 'Upload Now', detailBtn: '📖 Details & Reviews', downloadApk: '⬇️ Download APK',
-        aboutBtn: 'ℹ️ About Us', servicesBtn: '🛠️ Services', privacyBtn: '🔒 Privacy',
-        footerTagline: 'Game APK download hub & community reviews', copyright: '© 2026 Vong Store — All rights reserved', gameUnit: 'games',
-        aboutTitle: 'ℹ️ About Us — Vong Store', aboutBody: `<p><strong>Vong Store</strong> is an Android (.apk) game distribution portal.</p>`,
-        servicesTitle: '🛠️ Vong Store Services', servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>Categorized APK downloads</li></ul>`,
-        privacyTitle: '🔒 Privacy Policy', privacyBody: `<p>Stores download history and 1-time rating device locks in localStorage.</p>`
-      },
-      vi: {
-        brandName: 'Vong Store', subtitle: 'Tải file game APK', guest: 'Khách', uploadApk: '+ Tải lên APK', logout: 'Đăng xuất',
-        searchPlaceholder: 'Tìm tên game, phiên bản hoặc mô tả...',
-        catAll: 'Tất cả', catAction: 'Hành động', catRacing: 'Đua xe', catStrategy: 'Chiến thuật', catOther: 'Khác',
-        emptyTitle: 'Chưa có game nào', emptyHintGuest: 'Chờ Admin tải lên file game APK', emptyHintAdmin: 'Nhấn "Tải lên APK" để thêm game lên DATA',
-        emptyUpload: 'Tải game ngay', detailBtn: '📖 Chi tiết & Đánh giá', downloadApk: '⬇️ Tải APK',
-        aboutBtn: 'ℹ️ Về chúng tôi', servicesBtn: '🛠️ Dịch vụ', privacyBtn: '🔒 Quyền riêng tư',
-        footerTagline: 'Nền tảng tải file game APK và chia sẻ đánh giá', copyright: '© 2026 Vong Store — Bảo lưu mọi quyền', gameUnit: 'game',
-        aboutTitle: 'ℹ️ Về chúng tôi — Vong Store', aboutBody: `<p><strong>Vong Store</strong> là nền tảng chia sẻ file game Android (.apk).</p>`,
-        servicesTitle: '🛠️ Dịch vụ của Vong Store', servicesBody: `<ul class="list-disc list-inside space-y-2 text-slate-200"><li>Tải file game APK theo danh mục</li></ul>`,
-        privacyTitle: '🔒 Chính sách quyền riêng tư', privacyBody: `<p>Lưu lịch sử tải và khóa đánh giá 1 lần trên thiết bị trong localStorage.</p>`
-      }
-    };
-
     let currentLang = 'lo';
     try {
       const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
@@ -2039,6 +1983,23 @@ const ICONS = {
       setText('#aboutSection h2', t.aboutBtn);
       setText('#servicesSection h2', t.servicesBtn);
       setText('#privacySection h2', t.privacyBtn);
+
+      const aboutPs = document.querySelectorAll('#aboutSection p');
+      if (aboutPs[0]) aboutPs[0].textContent = t.aboutSummary;
+      if (aboutPs[1]) aboutPs[1].textContent = t.aboutOwner;
+
+      const servicesUl = document.querySelector('#servicesSection ul');
+      if (servicesUl && Array.isArray(t.servicesList)) {
+        servicesUl.innerHTML = t.servicesList.map((item) => `<li>${escapeHTML(item)}</li>`).join('');
+      }
+
+      const privacyPs = document.querySelectorAll('#privacySection p');
+      if (privacyPs[0]) privacyPs[0].textContent = t.privacySummary;
+      if (privacyPs[1]) privacyPs[1].textContent = t.privacyNote;
+
+      document.querySelectorAll('#footerPanelsContainer section button[onclick^="toggleFooterSection"]').forEach((btn) => {
+        btn.textContent = t.closeLabel;
+      });
 
       INFO_PAGES.about = { title: t.aboutTitle, body: t.aboutBody };
       INFO_PAGES.services = { title: t.servicesTitle, body: t.servicesBody };
